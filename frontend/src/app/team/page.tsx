@@ -6,10 +6,34 @@ import { AppShell } from "@/components/layout/AppShell";
 import { useApp } from "@/components/providers/AppProviders";
 
 const TEAM_MEMBERS = [
-  { name: "Alex Rivera", email: "alex@arcfront.dev", role: "Workspace Owner (Logged In)", initials: "AR", color: "#6C47FF" },
-  { name: "Maya Lin", email: "maya@arcfront.dev", role: "Staff ML Engineer", initials: "ML", color: "#0EA5E9" },
-  { name: "Jordan Brooks", email: "jordan@arcfront.dev", role: "Engineering Lead", initials: "JB", color: "#10B981" },
-  { name: "Elena Vance", email: "elena@arcfront.dev", role: "Account Executive", initials: "EV", color: "#EC4899" },
+  {
+    name: "Alex Rivera",
+    email: "alex@arcfront.dev",
+    role: "Workspace Owner (Logged In)",
+    initials: "AR",
+    color: "#6C47FF",
+  },
+  {
+    name: "Maya Lin",
+    email: "maya@arcfront.dev",
+    role: "Staff ML Engineer",
+    initials: "ML",
+    color: "#0EA5E9",
+  },
+  {
+    name: "Jordan Brooks",
+    email: "jordan@arcfront.dev",
+    role: "Engineering Lead",
+    initials: "JB",
+    color: "#10B981",
+  },
+  {
+    name: "Elena Vance",
+    email: "elena@arcfront.dev",
+    role: "Account Executive",
+    initials: "EV",
+    color: "#EC4899",
+  },
 ];
 
 export default function TeamPage() {
@@ -30,7 +54,7 @@ export default function TeamPage() {
               toast(
                 "Team Invites — Coming Soon",
                 "Multi-user auth and real-time collaboration are mocked in this build.",
-                "info"
+                "info",
               )
             }
             className="inline-flex items-center gap-2 rounded-xl bg-[var(--ff-accent)] text-white px-4 py-2 text-sm font-semibold cursor-pointer self-start"
@@ -43,7 +67,9 @@ export default function TeamPage() {
         <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 flex items-start gap-3">
           <Sparkles className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
           <div className="text-xs text-[var(--ff-text)]">
-            <strong>Team Sharing &amp; Collaboration — Coming Soon:</strong> This workspace assumes a default logged-in user (<strong>Alex Rivera</strong>). Role-based permissions and live multiplayer editing are planned next.
+            <strong>Team Sharing &amp; Collaboration — Coming Soon:</strong> This workspace assumes
+            a default logged-in user (<strong>Alex Rivera</strong>). Role-based permissions and live
+            multiplayer editing are planned next.
           </div>
         </div>
 

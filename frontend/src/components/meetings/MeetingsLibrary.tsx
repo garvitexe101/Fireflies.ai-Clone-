@@ -54,11 +54,9 @@ export function MeetingsLibrary() {
   const [tags, setTags] = useState<Tag[]>([]);
   const [loading, setLoading] = useState(true);
 
-  const [scope, setScope] = useState<ScopeType>(
-    (searchParams.get("scope") as ScopeType) || "all"
-  );
+  const [scope, setScope] = useState<ScopeType>((searchParams.get("scope") as ScopeType) || "all");
   const [selectedChannelId, setSelectedChannelId] = useState<number | null>(
-    searchParams.get("channel") ? Number(searchParams.get("channel")) : null
+    searchParams.get("channel") ? Number(searchParams.get("channel")) : null,
   );
   const [channelSearch, setChannelSearch] = useState("");
   const [creatingChannel, setCreatingChannel] = useState(false);
@@ -78,7 +76,7 @@ export function MeetingsLibrary() {
   const [infoMeeting, setInfoMeeting] = useState<MeetingListItem | null>(null);
   const [createOpen, setCreateOpen] = useState(searchParams.get("new") === "1");
   const [createMode, setCreateMode] = useState<"upload" | "paste" | "manual">(
-    (searchParams.get("mode") as "upload" | "paste" | "manual") || "upload"
+    (searchParams.get("mode") as "upload" | "paste" | "manual") || "upload",
   );
   const [editingMeeting, setEditingMeeting] = useState<MeetingListItem | null>(null);
 
@@ -121,21 +119,12 @@ export function MeetingsLibrary() {
       toast(
         "Could not load meetings",
         err instanceof Error ? err.message : "Make sure the FastAPI backend is running.",
-        "error"
+        "error",
       );
     } finally {
       setLoading(false);
     }
-  }, [
-    search,
-    participantFilter,
-    selectedTag,
-    selectedChannelId,
-    scope,
-    datePreset,
-    sort,
-    toast,
-  ]);
+  }, [search, participantFilter, selectedTag, selectedChannelId, scope, datePreset, sort, toast]);
 
   useEffect(() => {
     const t = setTimeout(loadData, 120);
@@ -180,9 +169,7 @@ export function MeetingsLibrary() {
   }, [meetings, sort]);
 
   const handleToggleSelect = (id: number) => {
-    setSelectedIds((prev) =>
-      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
-    );
+    setSelectedIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
   };
 
   const handleBulkDelete = async () => {
@@ -223,7 +210,7 @@ export function MeetingsLibrary() {
       const targetChannel = channels.find((c) => c.id === channelId);
       toast(
         "Moved to channel",
-        `${selectedIds.length} meeting(s) moved to #${targetChannel?.name || "channel"}.`
+        `${selectedIds.length} meeting(s) moved to #${targetChannel?.name || "channel"}.`,
       );
       setSelectedIds([]);
       setBulkMoveChannelId("");
@@ -259,9 +246,7 @@ export function MeetingsLibrary() {
         detail.summary?.overview || detail.description || "",
         "",
         "## Transcript",
-        ...detail.transcript_segments.map(
-          (s) => `**${s.speaker_name}**: ${s.text}`
-        ),
+        ...detail.transcript_segments.map((s) => `**${s.speaker_name}**: ${s.text}`),
       ].join("\n");
       const blob = new Blob([md], { type: "text/markdown" });
       const url = URL.createObjectURL(blob);
@@ -426,7 +411,9 @@ export function MeetingsLibrary() {
                     )}
                     <span className="truncate">{ch.name}</span>
                   </span>
-                  <span className="text-[10px] text-[var(--ff-text-muted)]">{ch.meeting_count}</span>
+                  <span className="text-[10px] text-[var(--ff-text-muted)]">
+                    {ch.meeting_count}
+                  </span>
                 </button>
               );
             })}
@@ -644,7 +631,10 @@ export function MeetingsLibrary() {
           {loading ? (
             <div className="p-6 space-y-2.5">
               {[1, 2, 3, 4].map((n) => (
-                <div key={n} className="h-12 rounded-lg bg-[var(--ff-surface-muted)] animate-pulse" />
+                <div
+                  key={n}
+                  className="h-12 rounded-lg bg-[var(--ff-surface-muted)] animate-pulse"
+                />
               ))}
             </div>
           ) : scope === "voice" ? (
@@ -654,7 +644,8 @@ export function MeetingsLibrary() {
                 Voice Agent Meetings — Coming Soon
               </h3>
               <p className="text-xs text-[var(--ff-text-muted)] max-w-md mx-auto">
-                Automated outbound &amp; inbound AI Voice Agent call transcripts will appear in this channel once enabled.
+                Automated outbound &amp; inbound AI Voice Agent call transcripts will appear in this
+                channel once enabled.
               </p>
             </div>
           ) : meetings.length === 0 ? (
@@ -670,7 +661,8 @@ export function MeetingsLibrary() {
               {groupedMeetings.map((group) => (
                 <section key={group.label}>
                   <div className="px-5 py-2 bg-[var(--ff-bg)]/40 border-b border-[var(--ff-border)] text-[11px] font-bold text-[var(--ff-text-muted)]">
-                    {group.label} · {group.items.length} Meeting{group.items.length === 1 ? "" : "s"}
+                    {group.label} · {group.items.length} Meeting
+                    {group.items.length === 1 ? "" : "s"}
                   </div>
 
                   <div className="divide-y divide-[var(--ff-border)]">
@@ -692,8 +684,7 @@ export function MeetingsLibrary() {
                             />
                             <div
                               style={{
-                                backgroundColor:
-                                  m.participants[0]?.avatar_color || "#6938EF",
+                                backgroundColor: m.participants[0]?.avatar_color || "#6938EF",
                               }}
                               className="w-7 h-7 rounded-md text-white text-[10px] font-bold flex items-center justify-center shrink-0"
                             >
@@ -704,7 +695,8 @@ export function MeetingsLibrary() {
                                 {m.title}
                               </p>
                               <p className="text-[11px] text-[var(--ff-text-muted)] truncate">
-                                {platformLabel(m.platform)} · {m.participants.map((p) => p.name).join(", ")}
+                                {platformLabel(m.platform)} ·{" "}
+                                {m.participants.map((p) => p.name).join(", ")}
                               </p>
                             </Link>
                           </div>
@@ -752,7 +744,9 @@ export function MeetingsLibrary() {
                             </button>
                             <div className="relative">
                               <button
-                                onClick={() => setRowMenuId((prev) => (prev === m.id ? null : m.id))}
+                                onClick={() =>
+                                  setRowMenuId((prev) => (prev === m.id ? null : m.id))
+                                }
                                 className="p-1.5 rounded text-[var(--ff-text-muted)] hover:text-[var(--ff-text)] cursor-pointer"
                                 title="More actions"
                                 aria-label={`Actions for ${m.title}`}
@@ -769,17 +763,18 @@ export function MeetingsLibrary() {
                                     }}
                                     className="w-full flex items-center gap-2 rounded-lg px-2.5 py-1.5 hover:bg-[var(--ff-surface-muted)] text-left cursor-pointer"
                                   >
-                                    <Info className="w-3.5 h-3.5 text-[var(--ff-text-muted)]" /> Meeting Info
+                                    <Info className="w-3.5 h-3.5 text-[var(--ff-text-muted)]" />{" "}
+                                    Meeting Info
                                   </button>
                                   <button
                                     onClick={async () => {
                                       await api.updateMeeting(m.id, { is_shared: !m.is_shared });
                                       navigator.clipboard?.writeText(
-                                        `${window.location.origin}/meetings/${m.id}`
+                                        `${window.location.origin}/meetings/${m.id}`,
                                       );
                                       toast(
                                         m.is_shared ? "Set to private" : "Shared with team",
-                                        "Meeting link copied to clipboard."
+                                        "Meeting link copied to clipboard.",
                                       );
                                       setRowMenuId(null);
                                       await loadData();
@@ -792,20 +787,22 @@ export function MeetingsLibrary() {
                                   <button
                                     onClick={() => {
                                       navigator.clipboard?.writeText(
-                                        `${window.location.origin}/meetings/${m.id}`
+                                        `${window.location.origin}/meetings/${m.id}`,
                                       );
                                       toast("Link copied", "Meeting URL copied.");
                                       setRowMenuId(null);
                                     }}
                                     className="w-full flex items-center gap-2 rounded-lg px-2.5 py-1.5 hover:bg-[var(--ff-surface-muted)] text-left cursor-pointer"
                                   >
-                                    <Link2 className="w-3.5 h-3.5 text-[var(--ff-text-muted)]" /> Copy Link
+                                    <Link2 className="w-3.5 h-3.5 text-[var(--ff-text-muted)]" />{" "}
+                                    Copy Link
                                   </button>
                                   <button
                                     onClick={() => handleQuickDownload(m)}
                                     className="w-full flex items-center gap-2 rounded-lg px-2.5 py-1.5 hover:bg-[var(--ff-surface-muted)] text-left cursor-pointer"
                                   >
-                                    <Download className="w-3.5 h-3.5 text-[var(--ff-text-muted)]" /> Download Notes (.md)
+                                    <Download className="w-3.5 h-3.5 text-[var(--ff-text-muted)]" />{" "}
+                                    Download Notes (.md)
                                   </button>
                                   {channels.length > 0 ? (
                                     <div className="px-2.5 py-1.5 border-y border-[var(--ff-border)] my-1">
@@ -838,7 +835,8 @@ export function MeetingsLibrary() {
                                     }}
                                     className="w-full flex items-center gap-2 rounded-lg px-2.5 py-1.5 hover:bg-[var(--ff-surface-muted)] text-left cursor-pointer"
                                   >
-                                    <Pencil className="w-3.5 h-3.5 text-[var(--ff-text-muted)]" /> Rename
+                                    <Pencil className="w-3.5 h-3.5 text-[var(--ff-text-muted)]" />{" "}
+                                    Rename
                                   </button>
                                   <button
                                     onClick={() => {

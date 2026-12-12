@@ -2,14 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import {
-  CheckSquare,
-  Square,
-  Clock,
-  Trash2,
-  Search,
-  ExternalLink,
-} from "lucide-react";
+import { CheckSquare, Square, Clock, Trash2, Search, ExternalLink } from "lucide-react";
 import { api } from "@/lib/api";
 import { formatTimestamp } from "@/lib/format";
 import { AppShell } from "@/components/layout/AppShell";
@@ -94,8 +87,14 @@ export default function TasksPage() {
           </div>
           <div className="flex items-center gap-1 p-1 rounded-xl bg-[var(--ff-surface)] border border-[var(--ff-border)]">
             {[
-              { id: "open" as const, label: `Open (${tasks.filter((t) => !t.is_completed).length})` },
-              { id: "done" as const, label: `Completed (${tasks.filter((t) => t.is_completed).length})` },
+              {
+                id: "open" as const,
+                label: `Open (${tasks.filter((t) => !t.is_completed).length})`,
+              },
+              {
+                id: "done" as const,
+                label: `Completed (${tasks.filter((t) => t.is_completed).length})`,
+              },
               { id: "all" as const, label: `All (${tasks.length})` },
             ].map((tab) => (
               <button
@@ -200,8 +199,8 @@ export default function TasksPage() {
                       t.priority === "high"
                         ? "bg-[#FE5858]/10 text-[#FE5858]"
                         : t.priority === "medium"
-                        ? "bg-amber-500/10 text-amber-600 dark:text-amber-400"
-                        : "bg-slate-500/10 text-slate-500"
+                          ? "bg-amber-500/10 text-amber-600 dark:text-amber-400"
+                          : "bg-slate-500/10 text-slate-500"
                     }`}
                   >
                     {t.priority}

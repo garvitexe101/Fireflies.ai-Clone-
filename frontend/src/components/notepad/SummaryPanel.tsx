@@ -29,13 +29,7 @@ import {
 } from "@/lib/format";
 import { useApp } from "@/components/providers/AppProviders";
 import { FormattedOutput } from "@/components/ui/FormattedOutput";
-import type {
-  AISkill,
-  ActionItem,
-  Participant,
-  SkillOutput,
-  Summary,
-} from "@/types/meeting";
+import type { AISkill, ActionItem, Participant, SkillOutput, Summary } from "@/types/meeting";
 
 interface SummaryPanelProps {
   meetingId: number;
@@ -57,12 +51,7 @@ interface SummaryPanelProps {
   onRefresh: () => Promise<void>;
 }
 
-const TEMPLATES = [
-  "General Summary",
-  "Sales Notes (BANT)",
-  "Team Standup",
-  "1:1 Coaching",
-];
+const TEMPLATES = ["General Summary", "Sales Notes (BANT)", "Team Standup", "1:1 Coaching"];
 
 export function SummaryPanel({
   meetingId,
@@ -114,7 +103,7 @@ export function SummaryPanel({
       toast(
         "Regeneration failed",
         err instanceof Error ? err.message : "Could not regenerate summary",
-        "error"
+        "error",
       );
     } finally {
       setRegenerating(false);
@@ -442,8 +431,7 @@ export function SummaryPanel({
               </h3>
               <ul className="space-y-2">
                 {summary.key_topics.map((topic, idx) => {
-                  const isActive =
-                    currentTime >= topic.start_time && currentTime <= topic.end_time;
+                  const isActive = currentTime >= topic.start_time && currentTime <= topic.end_time;
                   return (
                     <li key={idx}>
                       <button
@@ -459,7 +447,8 @@ export function SummaryPanel({
                             {idx + 1}. {topic.title}
                           </span>
                           <span className="font-mono text-[11px] font-semibold text-[var(--ff-accent)] shrink-0">
-                            ({formatTimestamp(topic.start_time)} - {formatTimestamp(topic.end_time)})
+                            ({formatTimestamp(topic.start_time)} - {formatTimestamp(topic.end_time)}
+                            )
                           </span>
                         </div>
                         {notesDensity === "detailed" && topic.summary ? (
@@ -483,14 +472,12 @@ export function SummaryPanel({
               </h3>
               {summary.notes.map((sec, idx) => (
                 <div key={idx} className="space-y-1">
-                  <h4 className="text-[13px] font-semibold text-[var(--ff-text)]">
-                    {sec.topic}
-                  </h4>
+                  <h4 className="text-[13px] font-semibold text-[var(--ff-text)]">{sec.topic}</h4>
                   <ul className="space-y-1 text-[13px] text-[var(--ff-text-secondary)] list-disc pl-5 leading-relaxed">
                     {(notesDensity === "concise" ? sec.points.slice(0, 2) : sec.points).map(
                       (pt, pIdx) => (
                         <li key={pIdx}>{pt}</li>
-                      )
+                      ),
                     )}
                   </ul>
                 </div>
@@ -518,13 +505,14 @@ export function SummaryPanel({
                 <span className="flex items-center gap-2 text-[var(--ff-text)]">
                   <Sparkles className="w-3.5 h-3.5 text-[var(--ff-accent)] shrink-0" />
                   <span>
-                    This call has <strong>{openTasksCount}</strong> to-dos. AskFred can help draft them.
+                    This call has <strong>{openTasksCount}</strong> to-dos. AskFred can help draft
+                    them.
                   </span>
                 </span>
                 <button
                   onClick={() =>
                     onAskFredDraft(
-                      "Draft follow-up messages for all open action items in this call."
+                      "Draft follow-up messages for all open action items in this call.",
                     )
                   }
                   className="px-2.5 py-1 rounded-md bg-[var(--ff-accent)] text-white text-[11px] font-semibold shrink-0 cursor-pointer"
@@ -620,9 +608,7 @@ export function SummaryPanel({
                         <select
                           value={editTaskPriority}
                           onChange={(e) =>
-                            setEditTaskPriority(
-                              e.target.value as "low" | "medium" | "high"
-                            )
+                            setEditTaskPriority(e.target.value as "low" | "medium" | "high")
                           }
                           className="rounded-lg border border-[var(--ff-border)] bg-[var(--ff-surface)] px-2 py-1 text-xs"
                         >
@@ -680,8 +666,8 @@ export function SummaryPanel({
                               onClick={() => onSeek(item.timestamp_ref!)}
                               className="inline-flex items-center gap-0.5 font-mono text-[var(--ff-accent)] hover:underline cursor-pointer"
                             >
-                              <Clock className="w-2.5 h-2.5" />
-                              ({formatTimestamp(item.timestamp_ref)})
+                              <Clock className="w-2.5 h-2.5" />(
+                              {formatTimestamp(item.timestamp_ref)})
                             </button>
                           ) : null}
                         </div>
@@ -692,7 +678,7 @@ export function SummaryPanel({
                         <button
                           onClick={() =>
                             onAskFredDraft(
-                              `Draft a follow-up message or execution checklist for: "${item.text}" (Owner: ${item.assignee || "Unassigned"}).`
+                              `Draft a follow-up message or execution checklist for: "${item.text}" (Owner: ${item.assignee || "Unassigned"}).`,
                             )
                           }
                           className="px-2 py-0.5 rounded-full bg-[var(--ff-lavender)] hover:bg-[var(--ff-lavender-hover)] text-[var(--ff-accent)] text-[10px] font-semibold cursor-pointer"
@@ -755,34 +741,36 @@ export function SummaryPanel({
               Run an AI Skill on This Meeting
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              {skills.filter((s) => s.is_active).map((sk) => (
-                <button
-                  key={sk.id}
-                  onClick={() => handleRunSkill(sk.id)}
-                  disabled={runningSkillId === sk.id}
-                  className="text-left rounded-xl border border-[var(--ff-border)] bg-[var(--ff-bg)] hover:border-[var(--ff-accent)] p-3 transition cursor-pointer disabled:opacity-60"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-bold text-[var(--ff-text)] flex items-center gap-1.5">
-                      <span
-                        style={{ backgroundColor: sk.icon_color }}
-                        className="w-2.5 h-2.5 rounded-sm shrink-0"
-                      />
-                      {sk.name}
-                    </span>
-                    {runningSkillId === sk.id ? (
-                      <Loader2 className="w-3.5 h-3.5 animate-spin text-[var(--ff-accent)]" />
-                    ) : (
-                      <span className="text-[10px] font-semibold text-[var(--ff-accent)]">
-                        Run →
+              {skills
+                .filter((s) => s.is_active)
+                .map((sk) => (
+                  <button
+                    key={sk.id}
+                    onClick={() => handleRunSkill(sk.id)}
+                    disabled={runningSkillId === sk.id}
+                    className="text-left rounded-xl border border-[var(--ff-border)] bg-[var(--ff-bg)] hover:border-[var(--ff-accent)] p-3 transition cursor-pointer disabled:opacity-60"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-bold text-[var(--ff-text)] flex items-center gap-1.5">
+                        <span
+                          style={{ backgroundColor: sk.icon_color }}
+                          className="w-2.5 h-2.5 rounded-sm shrink-0"
+                        />
+                        {sk.name}
                       </span>
-                    )}
-                  </div>
-                  <p className="text-[11px] text-[var(--ff-text-muted)] mt-1 line-clamp-2">
-                    {sk.description}
-                  </p>
-                </button>
-              ))}
+                      {runningSkillId === sk.id ? (
+                        <Loader2 className="w-3.5 h-3.5 animate-spin text-[var(--ff-accent)]" />
+                      ) : (
+                        <span className="text-[10px] font-semibold text-[var(--ff-accent)]">
+                          Run →
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-[11px] text-[var(--ff-text-muted)] mt-1 line-clamp-2">
+                      {sk.description}
+                    </p>
+                  </button>
+                ))}
             </div>
           </div>
 
@@ -792,7 +780,8 @@ export function SummaryPanel({
             </h3>
             {skillOutputs.length === 0 ? (
               <p className="text-xs text-[var(--ff-text-muted)]">
-                Click any AI Skill above to generate structured follow-up emails, BANT scorecards, or briefs.
+                Click any AI Skill above to generate structured follow-up emails, BANT scorecards,
+                or briefs.
               </p>
             ) : (
               skillOutputs.map((out) => (

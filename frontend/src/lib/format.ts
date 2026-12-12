@@ -40,7 +40,7 @@ export function getDateGroupLabel(iso: string): string {
   const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   const startOfItem = new Date(date.getFullYear(), date.getMonth(), date.getDate());
   const diffDays = Math.round(
-    (startOfToday.getTime() - startOfItem.getTime()) / (1000 * 60 * 60 * 24)
+    (startOfToday.getTime() - startOfItem.getTime()) / (1000 * 60 * 60 * 24),
   );
 
   if (diffDays <= 0) return "Today";

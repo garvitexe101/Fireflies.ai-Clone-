@@ -152,7 +152,11 @@ export function MediaPlayerBar({
             className="w-8 h-8 rounded-full bg-[var(--ff-accent)] hover:bg-[var(--ff-accent-hover)] text-white flex items-center justify-center shadow-xs transition cursor-pointer"
             aria-label={isPlaying ? "Pause playback" : "Start playback"}
           >
-            {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 ml-0.5" />}
+            {isPlaying ? (
+              <Pause className="w-3.5 h-3.5" />
+            ) : (
+              <Play className="w-3.5 h-3.5 ml-0.5" />
+            )}
           </button>
 
           <button
@@ -236,7 +240,9 @@ export function MediaPlayerBar({
         </button>
 
         <button
-          onClick={() => toast("Feedback recorded", "Thanks for rating transcription quality!", "info")}
+          onClick={() =>
+            toast("Feedback recorded", "Thanks for rating transcription quality!", "info")
+          }
           className="hidden md:inline-flex p-1.5 rounded text-[var(--ff-text-muted)] hover:text-[#15B79E] cursor-pointer"
           title="Helpful transcript"
         >

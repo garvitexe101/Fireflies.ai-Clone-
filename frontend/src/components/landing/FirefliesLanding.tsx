@@ -11,10 +11,8 @@ import {
   Sparkles,
   CheckCircle2,
   ShieldCheck,
-  Bot,
   Mail,
   MessageSquare,
-  Mic,
   Search,
   Video,
   Database,
@@ -23,203 +21,14 @@ import {
   Send,
   Globe,
 } from "lucide-react";
-
-const ROTATING_WORDS = ["Meetings", "Emails", "Messages"];
-
-const REMEMBER_TABS = [
-  {
-    id: "notetaker",
-    title: "AI Notetaker",
-    desc: "Fred records, transcribes, & summarizes meetings with notes, decisions, & action items.",
-    badge: "95% Transcription Accuracy",
-    previewTitle: "Q4 Product Roadmap & AI Copilot Launch",
-    bullets: [
-      "P95 streaming latency dropped from 1.8s to 640ms via speculative decoding.",
-      "Prioritize SOC2 Type II compliance package & HubSpot CRM sync for GA.",
-      "Action: Maya Lin to add transcript-span verification guardrails by Tuesday.",
-    ],
-  },
-  {
-    id: "email",
-    title: "Email Assistant",
-    desc: "Fred catches you up on email, drafts replies, sorts your inbox, and tracks follow-ups.",
-    badge: "Gmail & Outlook Sync",
-    previewTitle: "Re: Acme Corp 250-Seat Enterprise Renewal",
-    bullets: [
-      "Drafted personalized follow-up citing Marcus Chen's Okta SAML SSO requirement.",
-      "Attached multi-year 15% volume discount order form & security addendum.",
-      "Reminder scheduled for Thursday if procurement reply is pending.",
-    ],
-  },
-  {
-    id: "slack",
-    title: "Slack Assistant",
-    desc: "Tag Fred in Slack. He answers, catches people up, and suggests next steps.",
-    badge: "#product-launches",
-    previewTitle: "@Fred summarize today's engineering standup",
-    bullets: [
-      "Jordan Brooks shipped HubSpot retry queues in staging.",
-      "Priya Patel finalized Q4 webinar deck & launch blog post.",
-      "No active release blockers reported.",
-    ],
-  },
-  {
-    id: "talk",
-    title: "Fireflies Talk",
-    desc: "Fred turns your voice into clean text anywhere you work, with free unlimited dictation.",
-    badge: "Instant Dictation",
-    previewTitle: "Voice-to-Text Note · 162 WPM",
-    bullets: [
-      "Dictate clean PR descriptions, Slack updates, and customer notes hands-free.",
-      "Auto-formats punctuation, bullet points, and technical terms.",
-    ],
-  },
-];
-
-const FIND_TABS = [
-  {
-    id: "kb",
-    title: "Knowledge Base",
-    desc: "Fred organizes notes, documents, projects, and conversations, ready whenever you need them.",
-    query: "Show Q4 pricing & enterprise security commitments",
-    answer: "Pro tier is $18/seat; Enterprise adds unlimited AskFred, Okta SAML SSO, and zero-data-retention LLM guarantees.",
-  },
-  {
-    id: "search",
-    title: "Knowledge Search",
-    desc: "Ask Fred anything across your documents, messages, meetings, and work apps.",
-    query: "What did Acme Corp ask for before expanding to 250 seats?",
-    answer: "Marcus Chen requested Okta SAML SSO configuration and weekly churn-risk Slack digests for CS leads.",
-  },
-  {
-    id: "tasks",
-    title: "Tasks",
-    desc: "Fred tracks action items across meetings, email, and work apps, so nothing gets missed.",
-    query: "List open high-priority tasks due this week",
-    answer: "3 high-priority items assigned to Jordan Brooks, Maya Lin, and Elena Vance across Product & Sales calls.",
-  },
-  {
-    id: "pa",
-    title: "Personal Assistant",
-    desc: "Fred sends your daily brief and preps you for every meeting.",
-    query: "Prep me for my 3:00 PM FinTech Alpha check-in",
-    answer: "Last call covered 640ms latency benchmarks and SOC2 audit readiness. 2 open follow-ups pending.",
-  },
-  {
-    id: "analytics",
-    title: "Analytics",
-    desc: "Fred tracks deal health, spots risks, and shows trends across customers, projects, & work.",
-    query: "Compare team talk-time and question rates over 30 days",
-    answer: "Conversations rose 20% vs previous period; positive sentiment averaged 78% with 148 avg WPM.",
-  },
-];
-
-const NEXT_TABS = [
-  {
-    id: "askfred",
-    label: "AskFred",
-    icon: Sparkles,
-    desc: "Ask Fred anything. He finds answers across all your tools and gets the work done.",
-    prompt: "What were the content ideas that were discussed for the campaign?",
-    response: [
-      "How teamwork sparked creativity — Behind-the-scenes of our latest customer launch (Gmail)",
-      "640ms latency milestone — Live side-by-side Copilot speed comparison video (Zoom)",
-      "Enterprise SOC2 playbook — CIO security guide & zero-retention architecture (Notion)",
-    ],
-  },
-  {
-    id: "fredbots",
-    label: "FredBots",
-    icon: Bot,
-    desc: "Put Fred in charge of recurring tasks. He handles the busywork on a schedule.",
-    prompt: "Every Friday 4 PM: Send weekly customer feedback digest to #product-leads",
-    response: [
-      "Scanned 14 recorded customer calls from Mon–Fri.",
-      "Extracted top 5 feature requests & sentiment score (81% Positive).",
-      "Posted structured digest to Slack #product-leads & updated Linear backlog.",
-    ],
-  },
-  {
-    id: "live",
-    label: "Live Assist",
-    icon: MessageSquare,
-    desc: "Fred gives answers, suggestions, and coaching in real time, right inside the call.",
-    prompt: "Prospect asked: 'Do you support HIPAA & zero-data-retention?'",
-    response: [
-      "Live Cue: Yes — SOC 2 Type II, ISO 42001, HIPAA, and zero-data-retention LLM contracts active.",
-      "Suggested Battlecard: Share trust.fireflies.ai security whitepaper.",
-    ],
-  },
-  {
-    id: "voice",
-    label: "Voice Agents",
-    icon: Mic,
-    desc: "Set it up once, and Fred takes routine calls and interviews at scale.",
-    prompt: "Inbound Qualification Agent · 24 calls completed today",
-    response: [
-      "Collected team size, CRM stack (HubSpot), and target rollout date.",
-      "Booked 9 qualified discovery meetings directly via Fireflies Scheduler.",
-    ],
-  },
-];
-
-const ROLE_CARDS = [
-  {
-    role: "Sales",
-    desc: "Prepare for calls, capture customer context, update your CRM, and keep deals moving.",
-    accent: "from-[#6938EF] to-[#4F46E5]",
-    stat: "Auto-logs BANT & MEDDIC to HubSpot & Salesforce",
-  },
-  {
-    role: "Recruiting",
-    desc: "Capture interviews, compare candidates, create scorecards, and keep hiring teams aligned.",
-    accent: "from-[#EC4899] to-[#7A5AF8]",
-    stat: "Syncs structured scorecards to Greenhouse & Ashby",
-  },
-  {
-    role: "Marketing",
-    desc: "Turn customer and team knowledge into insights, content, reports, and campaigns.",
-    accent: "from-[#0EA5E9] to-[#6938EF]",
-    stat: "Surfaces exact voice-of-customer quotes in seconds",
-  },
-  {
-    role: "Leadership",
-    desc: "Get daily briefs, team updates, and quick answers on decisions across all departments.",
-    accent: "from-[#F59E0B] to-[#EC4899]",
-    stat: "Weekly executive rollups without status meetings",
-  },
-];
-
-const TESTIMONIALS = [
-  {
-    name: "Matias Rodsevich",
-    role: "CEO @PR Labs",
-    quote:
-      "Fireflies transformed how our client account managers capture feedback and turn calls into deliverables in minutes.",
-    initials: "MR",
-  },
-  {
-    name: "Ed Leon Klinger",
-    role: "CEO @Flock",
-    quote:
-      "Having AskFred search across months of engineering and customer meetings saves our leadership hours every single week.",
-    initials: "EK",
-  },
-  {
-    name: "Lee McMahon",
-    role: "Co founder @Clara",
-    quote:
-      "Our sales team never scrambles to take notes anymore. CRM fields and follow-up emails are drafted before the call ends.",
-    initials: "LM",
-  },
-  {
-    name: "Achintya Gupta",
-    role: "Co founder @Phyllo",
-    quote:
-      "The transcript accuracy and topic trackers give us instant visibility into enterprise customer objections.",
-    initials: "AG",
-  },
-];
+import {
+  FIND_TABS,
+  NEXT_TABS,
+  REMEMBER_TABS,
+  ROLE_CARDS,
+  ROTATING_WORDS,
+  TESTIMONIALS,
+} from "@/components/landing/landingData";
 
 function FredMascotSvg({ className = "w-20 h-20" }: { className?: string }) {
   return (
@@ -232,19 +41,53 @@ function FredMascotSvg({ className = "w-20 h-20" }: { className?: string }) {
         </radialGradient>
       </defs>
       {/* Antenna */}
-      <line x1="60" y1="10" x2="60" y2="24" stroke="#BDB4FE" strokeWidth="4" strokeLinecap="round" />
+      <line
+        x1="60"
+        y1="10"
+        x2="60"
+        y2="24"
+        stroke="#BDB4FE"
+        strokeWidth="4"
+        strokeLinecap="round"
+      />
       <circle cx="60" cy="9" r="5" fill="#EEA2FD" />
       {/* Head / Body */}
       <rect x="24" y="24" width="72" height="64" rx="26" fill="url(#fredGlow)" />
       {/* Visor */}
       <rect x="34" y="38" width="52" height="28" rx="14" fill="#100730" />
       {/* Smiling Eyes */}
-      <path d="M46 52 C48 48, 52 48, 54 52" stroke="#EEA2FD" strokeWidth="3.5" strokeLinecap="round" />
-      <path d="M66 52 C68 48, 72 48, 74 52" stroke="#EEA2FD" strokeWidth="3.5" strokeLinecap="round" />
+      <path
+        d="M46 52 C48 48, 52 48, 54 52"
+        stroke="#EEA2FD"
+        strokeWidth="3.5"
+        strokeLinecap="round"
+      />
+      <path
+        d="M66 52 C68 48, 72 48, 74 52"
+        stroke="#EEA2FD"
+        strokeWidth="3.5"
+        strokeLinecap="round"
+      />
       {/* Notebook */}
       <rect x="38" y="84" width="44" height="24" rx="6" fill="#FFFFFF" fillOpacity="0.92" />
-      <line x1="46" y1="93" x2="74" y2="93" stroke="#6938EF" strokeWidth="2.5" strokeLinecap="round" />
-      <line x1="46" y1="100" x2="66" y2="100" stroke="#BDB4FE" strokeWidth="2.5" strokeLinecap="round" />
+      <line
+        x1="46"
+        y1="93"
+        x2="74"
+        y2="93"
+        stroke="#6938EF"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+      />
+      <line
+        x1="46"
+        y1="100"
+        x2="66"
+        y2="100"
+        stroke="#BDB4FE"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }
@@ -345,29 +188,23 @@ export function FirefliesLanding() {
                   {openMenu === item.key ? (
                     <div className="absolute left-0 top-full w-64 rounded-xl border border-[#242424] bg-[#141415] text-white shadow-2xl p-3 space-y-1 text-xs z-50">
                       {item.key === "product" &&
-                        ["AI Notetaker", "AskFred AI", "Fireflies Talk", "FredBots", "Voice Agents"].map(
-                          (sub) => (
-                            <Link
-                              key={sub}
-                              href="/login"
-                              className="block px-3 py-2 rounded-lg hover:bg-[#7A5AF8]/20 hover:text-[#BDB4FE]"
-                            >
-                              {sub}
-                            </Link>
-                          )
-                        )}
+                        [
+                          "AI Notetaker",
+                          "AskFred AI",
+                          "Fireflies Talk",
+                          "FredBots",
+                          "Voice Agents",
+                        ].map((sub) => (
+                          <Link
+                            key={sub}
+                            href="/login"
+                            className="block px-3 py-2 rounded-lg hover:bg-[#7A5AF8]/20 hover:text-[#BDB4FE]"
+                          >
+                            {sub}
+                          </Link>
+                        ))}
                       {item.key === "solutions" &&
-                        ["Sales", "Marketing", "Recruiting", "Engineering", "Leadership"].map((sub) => (
-                          <Link
-                            key={sub}
-                            href="/login"
-                            className="block px-3 py-2 rounded-lg hover:bg-[#7A5AF8]/20 hover:text-[#BDB4FE]"
-                          >
-                            {sub}
-                          </Link>
-                        ))}
-                      {item.key === "integration" &&
-                        ["Video Conferencing", "Calendar", "CRM (HubSpot, Salesforce)", "Slack & Notion"].map(
+                        ["Sales", "Marketing", "Recruiting", "Engineering", "Leadership"].map(
                           (sub) => (
                             <Link
                               key={sub}
@@ -376,10 +213,15 @@ export function FirefliesLanding() {
                             >
                               {sub}
                             </Link>
-                          )
+                          ),
                         )}
-                      {item.key === "resources" &&
-                        ["Help Center", "Security & SOC2", "Customer Stories", "Blog"].map((sub) => (
+                      {item.key === "integration" &&
+                        [
+                          "Video Conferencing",
+                          "Calendar",
+                          "CRM (HubSpot, Salesforce)",
+                          "Slack & Notion",
+                        ].map((sub) => (
                           <Link
                             key={sub}
                             href="/login"
@@ -388,6 +230,18 @@ export function FirefliesLanding() {
                             {sub}
                           </Link>
                         ))}
+                      {item.key === "resources" &&
+                        ["Help Center", "Security & SOC2", "Customer Stories", "Blog"].map(
+                          (sub) => (
+                            <Link
+                              key={sub}
+                              href="/login"
+                              className="block px-3 py-2 rounded-lg hover:bg-[#7A5AF8]/20 hover:text-[#BDB4FE]"
+                            >
+                              {sub}
+                            </Link>
+                          ),
+                        )}
                     </div>
                   ) : null}
                 </div>
@@ -406,7 +260,9 @@ export function FirefliesLanding() {
             <Link
               href="/login"
               className={`px-3 py-1.5 text-sm font-semibold transition ${
-                scrolled ? "text-[#6938EF] hover:text-[#5925DC]" : "text-white hover:text-purple-200"
+                scrolled
+                  ? "text-[#6938EF] hover:text-[#5925DC]"
+                  : "text-white hover:text-purple-200"
               }`}
             >
               Login
@@ -477,7 +333,8 @@ export function FirefliesLanding() {
           </h1>
 
           <p className="max-w-2xl mx-auto text-base sm:text-lg text-[#FAFAFDC7]">
-            Transcribe, summarize, search, and analyze all your team conversations automatically across Zoom, Google Meet, Microsoft Teams, and your apps.
+            Transcribe, summarize, search, and analyze all your team conversations automatically
+            across Zoom, Google Meet, Microsoft Teams, and your apps.
           </p>
 
           <div className="flex items-center justify-center gap-3.5 pt-2 flex-wrap">
@@ -485,8 +342,7 @@ export function FirefliesLanding() {
               href="/login"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-lg text-sm font-semibold text-white border border-white/30 shadow-lg transition hover:brightness-110"
               style={{
-                background:
-                  "linear-gradient(90deg, #6C31D9 0%, #5D37F5 48%, #4013F2 100%)",
+                background: "linear-gradient(90deg, #6C31D9 0%, #5D37F5 48%, #4013F2 100%)",
               }}
             >
               Get Started For Free
@@ -505,8 +361,7 @@ export function FirefliesLanding() {
             <div
               className="absolute inset-0 opacity-30 pointer-events-none"
               style={{
-                background:
-                  "radial-gradient(circle at 50% 80%, #7A5AF8 0%, transparent 65%)",
+                background: "radial-gradient(circle at 50% 80%, #7A5AF8 0%, transparent 65%)",
               }}
             />
 
@@ -551,7 +406,8 @@ export function FirefliesLanding() {
                   </span>
                 </div>
                 <p className="text-xs text-[#FAFAFDC7]">
-                  &ldquo;P95 streaming response time dropped from 1.8s to 640ms. Action items assigned to Maya Lin and Jordan Brooks.&rdquo;
+                  &ldquo;P95 streaming response time dropped from 1.8s to 640ms. Action items
+                  assigned to Maya Lin and Jordan Brooks.&rdquo;
                 </p>
               </div>
             </div>
@@ -646,7 +502,8 @@ export function FirefliesLanding() {
                 Fred Finds Answers
               </h2>
               <p className="text-base text-[#FAFAFDC7]">
-                Fred organizes your company&apos;s scattered knowledge into one searchable place, and finds anything you need across your apps.
+                Fred organizes your company&apos;s scattered knowledge into one searchable place,
+                and finds anything you need across your apps.
               </p>
             </div>
             <Link
@@ -706,7 +563,8 @@ export function FirefliesLanding() {
               Fred Handles What&apos;s Next
             </h2>
             <p className="text-base text-[#FAFAFDC7]">
-              Turn knowledge into action. Fred handles repetitive tasks, updates your apps, and gets work done for you.
+              Turn knowledge into action. Fred handles repetitive tasks, updates your apps, and gets
+              work done for you.
             </p>
             <Link
               href="/login"
@@ -773,7 +631,8 @@ export function FirefliesLanding() {
               Talk To Fred Wherever You Work
             </h2>
             <p className="text-base text-[#FAFAFDC7]">
-              Ask Fred questions, give instructions, and get things done across your apps, without repeating yourself.
+              Ask Fred questions, give instructions, and get things done across your apps, without
+              repeating yourself.
             </p>
             <Link
               href="/login"
@@ -787,8 +646,7 @@ export function FirefliesLanding() {
           <div
             className="rounded-2xl p-6 sm:p-10 text-left border border-white/15"
             style={{
-              background:
-                "linear-gradient(135deg, #163E9C 0%, #392075 55%, #1E0A3C 100%)",
+              background: "linear-gradient(135deg, #163E9C 0%, #392075 55%, #1E0A3C 100%)",
             }}
           >
             <div className="max-w-xl mx-auto rounded-xl border border-white/15 bg-[#141415]/95 p-5 space-y-4 shadow-2xl">
@@ -798,11 +656,11 @@ export function FirefliesLanding() {
                 </span>
               </div>
               <div className="rounded-xl bg-[#171819] border border-[#242424] p-4 text-xs text-[#FAFAFDC7] space-y-2">
-                <p className="font-semibold text-white">
-                  Subject: Following up on our Acme call
-                </p>
+                <p className="font-semibold text-white">Subject: Following up on our Acme call</p>
                 <p>
-                  Hi Dana — thanks for walking through the Q4 rollout timeline today. I&apos;ve attached the SOC2 Type II packet and scheduled Thursday&apos;s Okta SSO setup call.
+                  Hi Dana — thanks for walking through the Q4 rollout timeline today. I&apos;ve
+                  attached the SOC2 Type II packet and scheduled Thursday&apos;s Okta SSO setup
+                  call.
                 </p>
               </div>
               <div className="flex items-center justify-between rounded-xl border border-[#242424] bg-[#101011] px-3 py-2 text-xs text-[#F3F5FC82]">
@@ -857,7 +715,9 @@ export function FirefliesLanding() {
                   key={card.role}
                   className="rounded-2xl border border-[#242424] bg-[#141415] overflow-hidden flex flex-col justify-between"
                 >
-                  <div className={`h-28 bg-gradient-to-br ${card.accent} p-4 flex items-end justify-between`}>
+                  <div
+                    className={`h-28 bg-gradient-to-br ${card.accent} p-4 flex items-end justify-between`}
+                  >
                     <span className="text-xs font-bold uppercase tracking-wider bg-black/30 px-2.5 py-1 rounded-full">
                       {card.role}
                     </span>
@@ -895,7 +755,11 @@ export function FirefliesLanding() {
               { title: "Email", tools: "Gmail · Microsoft Outlook", icon: Mail },
               { title: "Collaboration", tools: "Slack · Notion · Confluence", icon: MessageSquare },
               { title: "CRM", tools: "HubSpot · Salesforce · Pipedrive", icon: Database },
-              { title: "Project Management", tools: "Jira · Asana · Linear · Trello", icon: FolderKanban },
+              {
+                title: "Project Management",
+                tools: "Jira · Asana · Linear · Trello",
+                icon: FolderKanban,
+              },
               { title: "ATS", tools: "BambooHR · Ashby · Greenhouse · Gem", icon: Users },
             ].map((cat) => {
               const Icon = cat.icon;
@@ -922,14 +786,18 @@ export function FirefliesLanding() {
               Enterprise-Grade Security
             </h2>
             <p className="text-base text-[#FAFAFDC7]">
-              Fireflies is the preferred platform for CIOs across the Fortune 500, offering robust admin controls and stringent security protocols.
+              Fireflies is the preferred platform for CIOs across the Fortune 500, offering robust
+              admin controls and stringent security protocols.
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-left">
             {[
               { title: "ISO 42001", desc: "Certified AI management system governance." },
-              { title: "SOC 2 Type II", desc: "Audited security, availability, and confidentiality." },
+              {
+                title: "SOC 2 Type II",
+                desc: "Audited security, availability, and confidentiality.",
+              },
               {
                 title: "GDPR & Data Privacy",
                 desc: "Transcripts and conversations are never used to train AI models.",
@@ -988,15 +856,15 @@ export function FirefliesLanding() {
         >
           <h2 className="text-3xl sm:text-5xl font-medium tracking-tight">Work, Handled.</h2>
           <p className="max-w-xl mx-auto text-sm sm:text-base text-[#FAFAFDC7]">
-            Capture knowledge, find answers, create content, and get things done across your apps, all with Fireflies.
+            Capture knowledge, find answers, create content, and get things done across your apps,
+            all with Fireflies.
           </p>
           <div className="flex items-center justify-center gap-3 pt-2 flex-wrap">
             <Link
               href="/login"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-lg text-sm font-semibold text-white border border-white/30"
               style={{
-                background:
-                  "linear-gradient(90deg, #6C31D9 0%, #5D37F5 48%, #4013F2 100%)",
+                background: "linear-gradient(90deg, #6C31D9 0%, #5D37F5 48%, #4013F2 100%)",
               }}
             >
               Get Started
@@ -1017,33 +885,50 @@ export function FirefliesLanding() {
         <div className="max-w-6xl mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8 pb-12 border-b border-[#242424]">
           <div className="space-y-2.5">
             <h4 className="text-white font-semibold mb-3">Product</h4>
-            {["Features", "AI Notetaker", "AskFred", "Fireflies Talk", "FredBots", "Voice Agents", "Scheduler", "Trust Center"].map(
-              (l) => (
-                <Link key={l} href="/login" className="block hover:text-white">
-                  {l}
-                </Link>
-              )
-            )}
+            {[
+              "Features",
+              "AI Notetaker",
+              "AskFred",
+              "Fireflies Talk",
+              "FredBots",
+              "Voice Agents",
+              "Scheduler",
+              "Trust Center",
+            ].map((l) => (
+              <Link key={l} href="/login" className="block hover:text-white">
+                {l}
+              </Link>
+            ))}
           </div>
           <div className="space-y-2.5">
             <h4 className="text-white font-semibold mb-3">Use Cases</h4>
-            {["Sales", "Marketing", "Recruiting", "Product & Research", "Engineering", "Leadership"].map(
-              (l) => (
-                <Link key={l} href="/login" className="block hover:text-white">
-                  {l}
-                </Link>
-              )
-            )}
+            {[
+              "Sales",
+              "Marketing",
+              "Recruiting",
+              "Product & Research",
+              "Engineering",
+              "Leadership",
+            ].map((l) => (
+              <Link key={l} href="/login" className="block hover:text-white">
+                {l}
+              </Link>
+            ))}
           </div>
           <div className="space-y-2.5">
             <h4 className="text-white font-semibold mb-3">Integrations</h4>
-            {["All integrations", "Video Conferencing", "Calendar", "CRM", "Collaboration", "Storage"].map(
-              (l) => (
-                <Link key={l} href="/login" className="block hover:text-white">
-                  {l}
-                </Link>
-              )
-            )}
+            {[
+              "All integrations",
+              "Video Conferencing",
+              "Calendar",
+              "CRM",
+              "Collaboration",
+              "Storage",
+            ].map((l) => (
+              <Link key={l} href="/login" className="block hover:text-white">
+                {l}
+              </Link>
+            ))}
           </div>
           <div className="space-y-2.5">
             <h4 className="text-white font-semibold mb-3">Company &amp; Learn</h4>
@@ -1055,13 +940,17 @@ export function FirefliesLanding() {
           </div>
           <div className="space-y-2.5">
             <h4 className="text-white font-semibold mb-3">Download &amp; Help</h4>
-            {["Chrome Extension", "Desktop App", "iOS & Android", "Contact Support", "Privacy Policy"].map(
-              (l) => (
-                <Link key={l} href="/login" className="block hover:text-white">
-                  {l}
-                </Link>
-              )
-            )}
+            {[
+              "Chrome Extension",
+              "Desktop App",
+              "iOS & Android",
+              "Contact Support",
+              "Privacy Policy",
+            ].map((l) => (
+              <Link key={l} href="/login" className="block hover:text-white">
+                {l}
+              </Link>
+            ))}
           </div>
         </div>
 

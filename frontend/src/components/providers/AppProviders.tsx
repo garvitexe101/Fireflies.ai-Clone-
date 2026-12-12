@@ -55,13 +55,11 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
         setToasts((prev) => prev.filter((t) => t.id !== id));
       }, 4000);
     },
-    []
+    [],
   );
 
   return (
-    <AppContext.Provider
-      value={{ theme, toggleTheme, toast, isLiveBotOpen, setLiveBotOpen }}
-    >
+    <AppContext.Provider value={{ theme, toggleTheme, toast, isLiveBotOpen, setLiveBotOpen }}>
       {children}
 
       {/* Toast Notification Stack */}

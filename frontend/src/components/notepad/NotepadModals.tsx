@@ -20,7 +20,7 @@ function toSrtTime(sec: number): string {
 export function buildMeetingExportPayload(
   meeting: MeetingDetail,
   format: Exclude<ExportFormat, "pdf">,
-  opts: { includeTimestamps: boolean; includeSpeakers: boolean; includeSummary: boolean }
+  opts: { includeTimestamps: boolean; includeSpeakers: boolean; includeSummary: boolean },
 ): { content: string; mime: string } {
   if (format === "json") {
     return {
@@ -40,7 +40,7 @@ export function buildMeetingExportPayload(
           })),
         },
         null,
-        2
+        2,
       ),
     };
   }

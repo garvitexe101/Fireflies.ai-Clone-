@@ -98,7 +98,7 @@ export function FreeLlmConnectionCard() {
       toast(
         "LLM config failed",
         err instanceof Error ? err.message : "Could not save LLM key.",
-        "error"
+        "error",
       );
     } finally {
       setSavingLlm(false);
@@ -117,7 +117,8 @@ export function FreeLlmConnectionCard() {
             Free LLM Model Connection
           </h2>
           <p className="text-xs text-[var(--ff-text-muted)] mt-0.5">
-            Connect your own free-tier API key for live AI Super Summaries, AI Skills, and AskFred Q&amp;A.
+            Connect your own free-tier API key for live AI Super Summaries, AI Skills, and AskFred
+            Q&amp;A.
           </p>
         </div>
         <span
@@ -236,8 +237,8 @@ export function FreeLlmConnectionCard() {
             {savingLlm
               ? "Testing Connection..."
               : llmProvider === "local"
-              ? "Use Local Grounded AI"
-              : "Save & Test Live Connection"}
+                ? "Use Local Grounded AI"
+                : "Save & Test Live Connection"}
           </button>
         </div>
       </form>

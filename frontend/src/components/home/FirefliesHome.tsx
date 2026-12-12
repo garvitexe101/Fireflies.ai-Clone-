@@ -101,19 +101,13 @@ export function FirefliesHome() {
   const [messages, setMessages] = useState<ChatMsg[]>([]);
 
   useEffect(() => {
-    Promise.all([
-      api.listMeetings({ sort: "newest" }),
-      api.listAllTasks(),
-      api.listSkillOutputs(),
-    ])
+    Promise.all([api.listMeetings({ sort: "newest" }), api.listAllTasks(), api.listSkillOutputs()])
       .then(([mList, tList, oList]) => {
         setMeetings(mList);
         setTasks(tList);
         setSkillOutputs(oList);
       })
-      .catch(() =>
-        toast("Could not load workspace", "Check backend server status.", "error")
-      )
+      .catch(() => toast("Could not load workspace", "Check backend server status.", "error"))
       .finally(() => setLoading(false));
   }, [toast]);
 
@@ -283,8 +277,12 @@ export function FirefliesHome() {
                   AskFred Prep Brief — {UPCOMING_CALENDAR[0].title}
                 </p>
                 <ul className="list-disc pl-4 text-[var(--ff-text-secondary)] space-y-1">
-                  <li>Share Q4 P95 latency improvement (1.8s → 640ms) from your latest product sync.</li>
-                  <li>Confirm SOC2 Type II documentation readiness and CRM webhook rollout timeline.</li>
+                  <li>
+                    Share Q4 P95 latency improvement (1.8s → 640ms) from your latest product sync.
+                  </li>
+                  <li>
+                    Confirm SOC2 Type II documentation readiness and CRM webhook rollout timeline.
+                  </li>
                 </ul>
               </div>
             ) : null}
@@ -298,7 +296,8 @@ export function FirefliesHome() {
             <span className="flex items-center gap-2 text-[var(--ff-text-secondary)]">
               <Mail className="w-4 h-4 text-[var(--ff-accent)] shrink-0" />
               <span>
-                <strong>Email Assistant:</strong> Connect Gmail or Outlook to auto-draft follow-ups after every meeting.
+                <strong>Email Assistant:</strong> Connect Gmail or Outlook to auto-draft follow-ups
+                after every meeting.
               </span>
             </span>
             <Link
@@ -360,8 +359,7 @@ export function FirefliesHome() {
                       <div className="flex items-center gap-3 min-w-0">
                         <div
                           style={{
-                            backgroundColor:
-                              m.participants[0]?.avatar_color || "#6938EF",
+                            backgroundColor: m.participants[0]?.avatar_color || "#6938EF",
                           }}
                           className="w-8 h-8 rounded-lg text-white text-[11px] font-bold flex items-center justify-center shrink-0"
                         >
@@ -372,7 +370,9 @@ export function FirefliesHome() {
                             {m.title}
                           </h3>
                           <p className="text-xs text-[var(--ff-text-muted)] mt-0.5 truncate">
-                            {formatMeetingDate(m.meeting_date)} · {formatDuration(m.duration_seconds)} · {platformLabel(m.platform)} · {m.host_name}
+                            {formatMeetingDate(m.meeting_date)} ·{" "}
+                            {formatDuration(m.duration_seconds)} · {platformLabel(m.platform)} ·{" "}
+                            {m.host_name}
                           </p>
                         </div>
                       </div>
@@ -417,7 +417,7 @@ export function FirefliesHome() {
                           toast(
                             !enabled ? "Fred Auto-Join Enabled" : "Fred Auto-Join Paused",
                             `Calendar preference updated for "${ev.title}".`,
-                            "info"
+                            "info",
                           );
                         }}
                         className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer shrink-0 ${

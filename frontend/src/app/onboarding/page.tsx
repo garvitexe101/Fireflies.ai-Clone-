@@ -148,12 +148,7 @@ const REFERRAL_SOURCES = [
   "AI Newsletter",
 ];
 
-const STEP_LABELS = [
-  "Meeting Settings",
-  "Your Role",
-  "Invite Coworkers",
-  "Finish Setup",
-];
+const STEP_LABELS = ["Meeting Settings", "Your Role", "Invite Coworkers", "Finish Setup"];
 
 function OnboardingContent() {
   const router = useRouter();
@@ -174,17 +169,13 @@ function OnboardingContent() {
   const [autoJoinRule, setAutoJoinRule] = useState("all_calendar_meetings");
   const [recapRecipients, setRecapRecipients] = useState("everyone_on_invite");
   const [calendarProvider, setCalendarProvider] = useState<"Google Calendar" | "Outlook Calendar">(
-    "Google Calendar"
+    "Google Calendar",
   );
 
   // Step 2 state
   const [selectedRole, setSelectedRole] = useState("Product Management");
   const [jobTitle, setJobTitle] = useState("");
-  const [selectedTools, setSelectedTools] = useState<string[]>([
-    "Zoom",
-    "Google Meet",
-    "Slack",
-  ]);
+  const [selectedTools, setSelectedTools] = useState<string[]>(["Zoom", "Google Meet", "Slack"]);
 
   // Step 3 state
   const [inviteInput, setInviteInput] = useState("");
@@ -216,7 +207,7 @@ function OnboardingContent() {
 
   const toggleTool = (tool: string) => {
     setSelectedTools((prev) =>
-      prev.includes(tool) ? prev.filter((item) => item !== tool) : [...prev, tool]
+      prev.includes(tool) ? prev.filter((item) => item !== tool) : [...prev, tool],
     );
   };
 
@@ -249,7 +240,7 @@ function OnboardingContent() {
       toast(
         "Unable to save setup",
         err instanceof Error ? err.message : "Please try again.",
-        "error"
+        "error",
       );
     } finally {
       setSubmitting(false);
@@ -317,18 +308,14 @@ function OnboardingContent() {
                   active
                     ? "border-[#7A5AF8] bg-[#7A5AF8]/15"
                     : done
-                    ? "border-[#15B79E]/40 bg-[#15B79E]/10 cursor-pointer"
-                    : "border-white/10 bg-white/[0.02] opacity-60 cursor-default"
+                      ? "border-[#15B79E]/40 bg-[#15B79E]/10 cursor-pointer"
+                      : "border-white/10 bg-white/[0.02] opacity-60 cursor-default"
                 }`}
               >
                 <div className="flex items-center justify-between text-[11px] font-semibold">
                   <span
                     className={
-                      active
-                        ? "text-[#BDB4FE]"
-                        : done
-                        ? "text-[#15B79E]"
-                        : "text-[#98A2B3]"
+                      active ? "text-[#BDB4FE]" : done ? "text-[#15B79E]" : "text-[#98A2B3]"
                     }
                   >
                     Step {num}
@@ -349,7 +336,8 @@ function OnboardingContent() {
                   Review your meeting settings
                 </h1>
                 <p className="text-sm text-[#98A2B3] mt-1">
-                  Tell Fred notetaker which calendar calls to join and who should receive AI summaries.
+                  Tell Fred notetaker which calendar calls to join and who should receive AI
+                  summaries.
                 </p>
               </div>
 
@@ -446,11 +434,10 @@ function OnboardingContent() {
           {step === 2 ? (
             <div className="space-y-6">
               <div>
-                <h1 className="text-2xl font-semibold tracking-tight">
-                  What is your role?
-                </h1>
+                <h1 className="text-2xl font-semibold tracking-tight">What is your role?</h1>
                 <p className="text-sm text-[#98A2B3] mt-1">
-                  Fireflies tailors AI summary templates, AskFred insights, and recommended AI Apps to your workflow.
+                  Fireflies tailors AI summary templates, AskFred insights, and recommended AI Apps
+                  to your workflow.
                 </p>
               </div>
 
@@ -471,9 +458,7 @@ function OnboardingContent() {
                     >
                       <div
                         className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
-                          selected
-                            ? "bg-[#7A5AF8] text-white"
-                            : "bg-white/5 text-[#BDB4FE]"
+                          selected ? "bg-[#7A5AF8] text-white" : "bg-white/5 text-[#BDB4FE]"
                         }`}
                       >
                         <Icon className="w-4 h-4" />
@@ -535,7 +520,8 @@ function OnboardingContent() {
                   Collaborate with your team
                 </h1>
                 <p className="text-sm text-[#98A2B3] mt-1">
-                  Invite teammates to share meeting channels, soundbite playlists, and AskFred knowledge across calls. You can skip this step anytime.
+                  Invite teammates to share meeting channels, soundbite playlists, and AskFred
+                  knowledge across calls. You can skip this step anytime.
                 </p>
               </div>
 
@@ -608,7 +594,7 @@ function OnboardingContent() {
                             <Plus className="w-3 h-3" /> {suggested}
                           </button>
                         );
-                      }
+                      },
                     )}
                   </div>
                 </div>
@@ -619,11 +605,10 @@ function OnboardingContent() {
           {step === 4 ? (
             <div className="space-y-6">
               <div>
-                <h1 className="text-2xl font-semibold tracking-tight">
-                  Finish your setup
-                </h1>
+                <h1 className="text-2xl font-semibold tracking-tight">Finish your setup</h1>
                 <p className="text-sm text-[#98A2B3] mt-1">
-                  Set your default transcription language and jump straight into your meetings workspace.
+                  Set your default transcription language and jump straight into your meetings
+                  workspace.
                 </p>
               </div>
 
@@ -703,8 +688,8 @@ function OnboardingContent() {
                 <p className="font-semibold text-white">Summary of your profile</p>
                 <p>
                   Role: <strong>{selectedRole}</strong>
-                  {jobTitle ? ` (${jobTitle})` : ""} · Language: <strong>{meetingLanguage}</strong> ·{" "}
-                  Auto-Join: <strong>{autoJoinRule.replace(/_/g, " ")}</strong>
+                  {jobTitle ? ` (${jobTitle})` : ""} · Language: <strong>{meetingLanguage}</strong>{" "}
+                  · Auto-Join: <strong>{autoJoinRule.replace(/_/g, " ")}</strong>
                 </p>
               </div>
             </div>
@@ -761,7 +746,8 @@ function OnboardingContent() {
       </main>
 
       <footer className="max-w-4xl w-full mx-auto text-center text-[11px] text-[#667085]">
-        No billing setup required — jump directly into meetings, transcripts, playlists, and AskFred.
+        No billing setup required — jump directly into meetings, transcripts, playlists, and
+        AskFred.
       </footer>
     </div>
   );

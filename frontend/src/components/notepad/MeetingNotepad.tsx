@@ -62,9 +62,7 @@ export function MeetingNotepad({ meetingId }: MeetingNotepadProps) {
   const [selectedSpeaker, setSelectedSpeaker] = useState("");
   const [activeAiFilter, setActiveAiFilter] = useState<AiFilterType>("");
   const [activeTrackerKeyword, setActiveTrackerKeyword] = useState("");
-  const [queuedAskPrompt, setQueuedAskPrompt] = useState<{ id: number; text: string } | null>(
-    null
-  );
+  const [queuedAskPrompt, setQueuedAskPrompt] = useState<{ id: number; text: string } | null>(null);
 
   const [exportModalOpen, setExportModalOpen] = useState(false);
   const [shareModalOpen, setShareModalOpen] = useState(false);
@@ -114,17 +112,14 @@ export function MeetingNotepad({ meetingId }: MeetingNotepadProps) {
 
   const totalDuration = useMemo(() => {
     if (!meeting) return 60;
-    const maxSegEnd = meeting.transcript_segments.reduce(
-      (max, s) => Math.max(max, s.end_time),
-      0
-    );
+    const maxSegEnd = meeting.transcript_segments.reduce((max, s) => Math.max(max, s.end_time), 0);
     return Math.max(meeting.duration_seconds || 0, Math.ceil(maxSegEnd), 30);
   }, [meeting]);
 
   const activeSegment = useMemo(() => {
     if (!meeting) return undefined;
     return meeting.transcript_segments.find(
-      (s) => currentTime >= s.start_time && currentTime < s.end_time
+      (s) => currentTime >= s.start_time && currentTime < s.end_time,
     );
   }, [meeting, currentTime]);
 
@@ -135,7 +130,7 @@ export function MeetingNotepad({ meetingId }: MeetingNotepadProps) {
         let next = prev + 0.25 * playbackRate;
         if (skipSilence && meeting) {
           const inSeg = meeting.transcript_segments.some(
-            (s) => next >= s.start_time && next <= s.end_time
+            (s) => next >= s.start_time && next <= s.end_time,
           );
           if (!inSeg) {
             const upcoming = meeting.transcript_segments.find((s) => s.start_time > next);
@@ -184,7 +179,7 @@ export function MeetingNotepad({ meetingId }: MeetingNotepadProps) {
     (seconds: number) => {
       setCurrentTime(Math.max(0, Math.min(seconds, totalDuration)));
     },
-    [totalDuration]
+    [totalDuration],
   );
 
   const handleToggleStar = async () => {
@@ -248,10 +243,7 @@ export function MeetingNotepad({ meetingId }: MeetingNotepadProps) {
     );
   }
 
-  const totalComments = meeting.transcript_segments.reduce(
-    (sum, s) => sum + s.comments.length,
-    0
-  );
+  const totalComments = meeting.transcript_segments.reduce((sum, s) => sum + s.comments.length, 0);
 
   const breadcrumbNode = (
     <div className="flex items-center gap-1.5 text-xs min-w-0">
@@ -279,7 +271,7 @@ export function MeetingNotepad({ meetingId }: MeetingNotepadProps) {
         "Sharing updated",
         nextPrivacy === "private"
           ? "Restricted to invited participants."
-          : `Link access set to ${nextPrivacy}.`
+          : `Link access set to ${nextPrivacy}.`,
       );
     } catch {
       toast("Update failed", "Could not change meeting sharing mode.", "error");
@@ -329,7 +321,10 @@ export function MeetingNotepad({ meetingId }: MeetingNotepadProps) {
                 key={target.name}
                 onClick={() => {
                   setPushMenuOpen(false);
-                  toast(`Pushed to ${target.name}`, `Delivered meeting recap & tasks to ${target.dest}.`);
+                  toast(
+                    `Pushed to ${target.name}`,
+                    `Delivered meeting recap & tasks to ${target.dest}.`,
+                  );
                 }}
                 className="w-full flex items-center justify-between rounded-lg px-2.5 py-2 text-left hover:bg-[var(--ff-surface-muted)] cursor-pointer"
               >
@@ -368,11 +363,7 @@ export function MeetingNotepad({ meetingId }: MeetingNotepadProps) {
   );
 
   return (
-    <AppShell
-      breadcrumb={breadcrumbNode}
-      headerActions={headerActionsNode}
-      defaultCollapsedSidebar
-    >
+    <AppShell breadcrumb={breadcrumbNode} headerActions={headerActionsNode} defaultCollapsedSidebar>
       <div className="flex flex-col min-h-[calc(100vh-3.25rem)]">
         {/* Optional Synced Video Stage */}
         {showVideoStage ? (
@@ -485,9 +476,7 @@ export function MeetingNotepad({ meetingId }: MeetingNotepadProps) {
                     handleSeek(s);
                     setIsPlaying(true);
                   }}
-                  onAskFredDraft={(prompt) =>
-                    setQueuedAskPrompt({ id: Date.now(), text: prompt })
-                  }
+                  onAskFredDraft={(prompt) => setQueuedAskPrompt({ id: Date.now(), text: prompt })}
                   onRefresh={loadMeeting}
                 />
               </div>

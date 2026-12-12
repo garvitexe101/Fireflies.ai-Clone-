@@ -96,7 +96,10 @@ export function AppShell({
   const searchInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    api.me().then(setCurrentUser).catch(() => {});
+    api
+      .me()
+      .then(setCurrentUser)
+      .catch(() => {});
   }, []);
 
   const handleLogout = async () => {
@@ -225,11 +228,7 @@ export function AppShell({
         <div className="flex flex-col flex-1 min-h-0">
           {/* Top Brand Wordmark & Collapse Button */}
           <div className="h-[52px] px-3 flex items-center justify-between border-b border-[var(--ff-border)]">
-            <Link
-              href="/home"
-              className="flex items-center gap-2 min-w-0"
-              title="Fireflies.ai"
-            >
+            <Link href="/home" className="flex items-center gap-2 min-w-0" title="Fireflies.ai">
               <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-[#6938EF] via-[#7A5AF8] to-[#CF72FA] flex items-center justify-center text-white shrink-0">
                 <Flame className="w-4 h-4" />
               </div>
@@ -382,7 +381,11 @@ export function AppShell({
 
                 <button
                   onClick={() =>
-                    toast("Invite Teammate — Coming Soon", "Team workspace invites are mocked in this build.", "info")
+                    toast(
+                      "Invite Teammate — Coming Soon",
+                      "Team workspace invites are mocked in this build.",
+                      "info",
+                    )
                   }
                   className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-[var(--ff-border)] bg-[var(--ff-surface)] hover:bg-[var(--ff-surface-muted)] px-2.5 py-1.5 text-xs font-semibold text-[var(--ff-text)] transition cursor-pointer"
                 >
@@ -418,7 +421,9 @@ export function AppShell({
                     <Bot className="w-4 h-4 text-[var(--ff-accent)]" />
                     <div>
                       <p className="font-semibold">Add to live meeting</p>
-                      <p className="text-[11px] text-[var(--ff-text-muted)]">Zoom, Meet, MS Teams</p>
+                      <p className="text-[11px] text-[var(--ff-text-muted)]">
+                        Zoom, Meet, MS Teams
+                      </p>
                     </div>
                   </button>
                   <button
@@ -428,7 +433,9 @@ export function AppShell({
                     <Upload className="w-4 h-4 text-[#15B79E]" />
                     <div>
                       <p className="font-semibold">Upload audio / transcript</p>
-                      <p className="text-[11px] text-[var(--ff-text-muted)]">.vtt, .txt, .json, .mp3, .mp4</p>
+                      <p className="text-[11px] text-[var(--ff-text-muted)]">
+                        .vtt, .txt, .json, .mp3, .mp4
+                      </p>
                     </div>
                   </button>
                   <button
@@ -438,7 +445,9 @@ export function AppShell({
                     <ClipboardPaste className="w-4 h-4 text-sky-500" />
                     <div>
                       <p className="font-semibold">Paste transcript text</p>
-                      <p className="text-[11px] text-[var(--ff-text-muted)]">Auto-parse &amp; summarize</p>
+                      <p className="text-[11px] text-[var(--ff-text-muted)]">
+                        Auto-parse &amp; summarize
+                      </p>
                     </div>
                   </button>
                   <button
@@ -448,7 +457,9 @@ export function AppShell({
                     <PenLine className="w-4 h-4 text-amber-500" />
                     <div>
                       <p className="font-semibold">Manual meeting note</p>
-                      <p className="text-[11px] text-[var(--ff-text-muted)]">Log structured notes</p>
+                      <p className="text-[11px] text-[var(--ff-text-muted)]">
+                        Log structured notes
+                      </p>
                     </div>
                   </button>
                 </div>
@@ -549,7 +560,11 @@ export function AppShell({
 
             <button
               onClick={() =>
-                toast("Fireflies Help Guide", "Press Ctrl+K anytime to search across all meeting transcripts.", "info")
+                toast(
+                  "Fireflies Help Guide",
+                  "Press Ctrl+K anytime to search across all meeting transcripts.",
+                  "info",
+                )
               }
               className="hidden lg:inline-flex p-1.5 rounded-lg text-[var(--ff-text-muted)] hover:bg-[var(--ff-surface-muted)] cursor-pointer"
               title="Help & Shortcuts"
@@ -578,7 +593,8 @@ export function AppShell({
                       {currentUser?.name || "Alex Rivera"}
                     </p>
                     <p className="text-[var(--ff-text-muted)] truncate">
-                      {currentUser?.email || "alex@arcfront.dev"} · {currentUser?.role || "Workspace"}
+                      {currentUser?.email || "alex@arcfront.dev"} ·{" "}
+                      {currentUser?.role || "Workspace"}
                     </p>
                   </div>
                   <div className="pt-1 space-y-0.5">

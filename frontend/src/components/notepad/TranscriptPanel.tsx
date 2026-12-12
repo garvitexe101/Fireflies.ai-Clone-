@@ -25,12 +25,7 @@ import {
 import { api } from "@/lib/api";
 import { formatTimestamp, getInitials } from "@/lib/format";
 import { useApp } from "@/components/providers/AppProviders";
-import type {
-  AISkill,
-  AskFredCitation,
-  Participant,
-  TranscriptSegment,
-} from "@/types/meeting";
+import type { AISkill, AskFredCitation, Participant, TranscriptSegment } from "@/types/meeting";
 import type { AiFilterType } from "@/components/notepad/SmartAskPanel";
 
 interface ChatTurn {
@@ -55,9 +50,11 @@ interface TranscriptPanelProps {
   onRefresh: () => Promise<void>;
 }
 
-const METRICS_RE = /\b\d+(?:\.\d+)?%|\$\d+|\b\d+\s?(?:ms|milliseconds|seconds|minutes|hours|seats|days|weeks)\b/i;
+const METRICS_RE =
+  /\b\d+(?:\.\d+)?%|\$\d+|\b\d+\s?(?:ms|milliseconds|seconds|minutes|hours|seats|days|weeks)\b/i;
 const TASKS_RE = /\b(?:will|i'll|we'll|need to|let's|action|follow up|ship|send|draft)\b/i;
-const DATES_RE = /\b(?:monday|tuesday|wednesday|thursday|friday|tomorrow|today|next week|q[1-4]|month|year)\b/i;
+const DATES_RE =
+  /\b(?:monday|tuesday|wednesday|thursday|friday|tomorrow|today|next week|q[1-4]|month|year)\b/i;
 
 function escapeRegExp(str: string): string {
   return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -78,7 +75,7 @@ function renderHighlightedText(text: string, query: string) {
       </mark>
     ) : (
       part
-    )
+    ),
   );
 }
 
@@ -179,9 +176,7 @@ export function TranscriptPanel({
   }, [queuedAskPrompt?.id]);
 
   const activeSegmentId = useMemo(() => {
-    const found = segments.find(
-      (s) => currentTime >= s.start_time && currentTime < s.end_time
-    );
+    const found = segments.find((s) => currentTime >= s.start_time && currentTime < s.end_time);
     if (found) return found.id;
     const past = [...segments].reverse().find((s) => currentTime >= s.start_time);
     return past?.id ?? null;
@@ -215,10 +210,7 @@ export function TranscriptPanel({
         replace_text: replaceText,
       });
       await onRefresh();
-      toast(
-        "Find & Replace complete",
-        `Updated ${res.replaced_segments} transcript segment(s).`
-      );
+      toast("Find & Replace complete", `Updated ${res.replaced_segments} transcript segment(s).`);
       setShowReplace(false);
     } catch {
       toast("Replace failed", "Could not update transcript.", "error");
@@ -240,10 +232,7 @@ export function TranscriptPanel({
         try {
           const out = await api.runSkill(meetingId, matchedSkill.id);
           await onRefresh();
-          setMessages((prev) => [
-            ...prev,
-            { role: "assistant", content: out.content },
-          ]);
+          setMessages((prev) => [...prev, { role: "assistant", content: out.content }]);
         } catch {
           setMessages((prev) => [
             ...prev,
@@ -368,9 +357,7 @@ export function TranscriptPanel({
   return (
     <div
       className={`rounded-xl border border-[var(--ff-border)] bg-[var(--ff-surface)] flex flex-col overflow-hidden ${
-        expanded
-          ? "fixed inset-4 z-50 shadow-2xl"
-          : "lg:h-[calc(100vh-8rem)] min-h-[420px]"
+        expanded ? "fixed inset-4 z-50 shadow-2xl" : "lg:h-[calc(100vh-8rem)] min-h-[420px]"
       }`}
     >
       {/* Top Fireflies AskFred | Transcript Tab Switcher */}
@@ -414,7 +401,11 @@ export function TranscriptPanel({
             className="p-1.5 rounded-lg text-[var(--ff-text-muted)] hover:bg-[var(--ff-surface-muted)] cursor-pointer"
             title={expanded ? "Exit fullscreen" : "Expand panel"}
           >
-            {expanded ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
+            {expanded ? (
+              <Minimize2 className="w-3.5 h-3.5" />
+            ) : (
+              <Maximize2 className="w-3.5 h-3.5" />
+            )}
           </button>
         </div>
       </div>
@@ -609,10 +600,10 @@ export function TranscriptPanel({
                       isFocusedMatch
                         ? "border-[var(--ff-accent)] bg-[var(--ff-lavender)]"
                         : isActive
-                        ? "border-[var(--ff-accent)] bg-[var(--ff-lavender)]/55"
-                        : seg.is_highlighted
-                        ? "border-amber-400 bg-amber-500/5 hover:bg-[var(--ff-bg)]"
-                        : "border-transparent hover:bg-[var(--ff-bg)]"
+                          ? "border-[var(--ff-accent)] bg-[var(--ff-lavender)]/55"
+                          : seg.is_highlighted
+                            ? "border-amber-400 bg-amber-500/5 hover:bg-[var(--ff-bg)]"
+                            : "border-transparent hover:bg-[var(--ff-bg)]"
                     }`}
                   >
                     <div className="flex items-start gap-2.5">
@@ -742,7 +733,7 @@ export function TranscriptPanel({
                           </p>
                         )}
 
-                        {(seg.comments.length > 0 || openCommentsId === seg.id) ? (
+                        {seg.comments.length > 0 || openCommentsId === seg.id ? (
                           <div
                             onClick={(e) => e.stopPropagation()}
                             className="mt-2 pl-3 border-l-2 border-[var(--ff-lavender-border)] space-y-1.5"
@@ -753,8 +744,12 @@ export function TranscriptPanel({
                                 className="flex items-start justify-between gap-2 rounded-lg bg-[var(--ff-surface-muted)] px-2.5 py-1.5 text-xs"
                               >
                                 <div>
-                                  <strong className="text-[var(--ff-text)]">{c.author_name}: </strong>
-                                  <span className="text-[var(--ff-text-secondary)]">{c.content}</span>
+                                  <strong className="text-[var(--ff-text)]">
+                                    {c.author_name}:{" "}
+                                  </strong>
+                                  <span className="text-[var(--ff-text-secondary)]">
+                                    {c.content}
+                                  </span>
                                 </div>
                                 <button
                                   onClick={() => handleDeleteComment(c.id)}
@@ -849,20 +844,18 @@ export function TranscriptPanel({
 
           <div className="p-3 border-t border-[var(--ff-border)] space-y-2">
             <div className="flex flex-wrap gap-1.5">
-              {[
-                "What are the action items?",
-                "Summarize key decisions",
-                "/Follow-Up Email",
-              ].map((p) => (
-                <button
-                  key={p}
-                  type="button"
-                  onClick={() => sendQuestion(p)}
-                  className="text-[11px] px-2.5 py-1 rounded-full bg-[var(--ff-lavender)] hover:bg-[var(--ff-lavender-hover)] text-[var(--ff-accent)] font-medium cursor-pointer"
-                >
-                  {p}
-                </button>
-              ))}
+              {["What are the action items?", "Summarize key decisions", "/Follow-Up Email"].map(
+                (p) => (
+                  <button
+                    key={p}
+                    type="button"
+                    onClick={() => sendQuestion(p)}
+                    className="text-[11px] px-2.5 py-1 rounded-full bg-[var(--ff-lavender)] hover:bg-[var(--ff-lavender-hover)] text-[var(--ff-accent)] font-medium cursor-pointer"
+                  >
+                    {p}
+                  </button>
+                ),
+              )}
             </div>
             <form
               onSubmit={(e) => {

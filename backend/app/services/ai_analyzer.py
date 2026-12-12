@@ -751,6 +751,41 @@ async def run_skill_on_meeting(
     )
 
 
+def _find_relevant_citations(
+    segments: list[Any],
+    question: str,
+    limit: int = 3,
+    meeting_id: int | None = None,
+    meeting_title: str | None = None,
+) -> list[dict[str, Any]]:
+    """Rank transcript segments by keyword overlap with the user's question."""
+    q_tokens = {
+        w for w in re.findall(r"[a-z0-9]+", question.lower()) if w not in STOP_WORDS and len(w) > 2
+    }
+    scored: list[tuple[int, Any]] = []
+    for seg in segments:
+        haystack = f"{seg.speaker_name} {seg.text}".lower()
+        score = sum(1 for tok in q_tokens if tok in haystack)
+        if score > 0:
+            scored.append((score, seg))
+
+    scored.sort(key=lambda pair: pair[0], reverse=True)
+    selected = (
+        [pair[1] for pair in scored[:limit]] if scored else segments[: min(2, len(segments))]
+    )
+    return [
+        {
+            "meeting_id": meeting_id,
+            "meeting_title": meeting_title,
+            "segment_id": seg.id,
+            "speaker_name": seg.speaker_name,
+            "start_time": seg.start_time,
+            "excerpt": seg.text[:180] + ("..." if len(seg.text) > 180 else ""),
+        }
+        for seg in selected
+    ]
+
+
 async def answer_meeting_question(
     title: str,
     overview: str,
@@ -942,41 +977,12 @@ async def answer_global_question(
             "provider": "askfred-global-ai",
         }
 
-    recent_titles = ", ".join(f"\"{m.title}\"" for m in meetings[:3])
+    recent_titles = ", ".join(f'"{m.title}"' for m in meetings[:3])
     return {
-        "answer": f"I searched across {len(meetings)} meetings ({recent_titles}). Try asking about pricing, SOC2, latency, Acme Corp, or open action items.",
+        "answer": (
+            f"I searched across {len(meetings)} meetings ({recent_titles}). "
+            "Try asking about pricing, SOC2, latency, Acme Corp, or open action items."
+        ),
         "citations": [],
         "provider": "askfred-global-ai",
     }
-
-
-def _find_relevant_citations(
-    segments: list[Any],
-    question: str,
-    limit: int = 3,
-    meeting_id: int | None = None,
-    meeting_title: str | None = None,
-) -> list[dict[str, Any]]:
-    q_tokens = {
-        w for w in re.findall(r"[a-z0-9]+", question.lower()) if w not in STOP_WORDS and len(w) > 2
-    }
-    scored: list[tuple[int, Any]] = []
-    for seg in segments:
-        haystack = f"{seg.speaker_name} {seg.text}".lower()
-        score = sum(1 for tok in q_tokens if tok in haystack)
-        if score > 0:
-            scored.append((score, seg))
-
-    scored.sort(key=lambda pair: pair[0], reverse=True)
-    selected = [pair[1] for pair in scored[:limit]] if scored else segments[: min(2, len(segments))]
-    return [
-        {
-            "meeting_id": meeting_id,
-            "meeting_title": meeting_title,
-            "segment_id": seg.id,
-            "speaker_name": seg.speaker_name,
-            "start_time": seg.start_time,
-            "excerpt": seg.text[:180] + ("..." if len(seg.text) > 180 else ""),
-        }
-        for seg in selected
-    ]

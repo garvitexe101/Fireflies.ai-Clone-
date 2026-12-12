@@ -1,11 +1,7 @@
 import React, { Suspense } from "react";
 import { MeetingNotepad } from "@/components/notepad/MeetingNotepad";
 
-export default async function MeetingDetailPage({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
+export default async function MeetingDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const numericId = Number(id);
 

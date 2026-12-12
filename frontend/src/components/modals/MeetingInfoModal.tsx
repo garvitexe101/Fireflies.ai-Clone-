@@ -3,12 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { X } from "lucide-react";
-import {
-  formatDuration,
-  formatMeetingDate,
-  getInitials,
-  platformLabel,
-} from "@/lib/format";
+import { formatDuration, formatMeetingDate, getInitials, platformLabel } from "@/lib/format";
 import type { Channel, MeetingListItem } from "@/types/meeting";
 
 interface MeetingInfoModalProps {

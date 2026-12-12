@@ -16,7 +16,7 @@ export function LiveBotModal() {
     toast(
       "Live Bot Joining — Coming Soon",
       `Real-time bot dispatch for "${meetingUrl || "your call"}" is simulated in this demo. Upload or paste a transcript to test the full Notepad workflow!`,
-      "info"
+      "info",
     );
     setLiveBotOpen(false);
     setMeetingUrl("");
@@ -51,7 +51,9 @@ export function LiveBotModal() {
           <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3.5 flex items-start gap-3">
             <Sparkles className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
             <div className="text-xs text-[var(--ff-text)]">
-              <span className="font-semibold">Coming Soon (Placeholder):</span> Live call bots &amp; real-time speech-to-text streaming are mocked in this build. Use <strong>New / Upload Meeting</strong> to test transcript parsing &amp; AI summaries!
+              <span className="font-semibold">Coming Soon (Placeholder):</span> Live call bots &amp;
+              real-time speech-to-text streaming are mocked in this build. Use{" "}
+              <strong>New / Upload Meeting</strong> to test transcript parsing &amp; AI summaries!
             </div>
           </div>
 

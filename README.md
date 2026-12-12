@@ -6,6 +6,44 @@ A full-stack replica of **Fireflies.ai** built with **Next.js 15 (TypeScript)**,
 
 ---
 
+## Project Directory Structure
+
+```text
+.
+├── vercel.json                       # Vercel Services routing (Next.js frontend + FastAPI backend)
+├── backend/
+│   ├── app/
+│   │   ├── config.py                 # Typed environment settings (DB, Auth secret, LLM keys)
+│   │   ├── database.py               # SQLAlchemy engine, WAL pragmas & Vercel /tmp fallback
+│   │   ├── models.py                 # ORM models (Users, Meetings, Segments, Summaries, Playlists)
+│   │   ├── schemas.py                # Pydantic v2 request/response contracts
+│   │   ├── main.py                   # FastAPI entrypoint, CORS, lifespan & DB bootstrap middleware
+│   │   ├── routers/
+│   │   │   ├── auth.py               # Login, register, onboarding, preferences & logout
+│   │   │   ├── meetings.py           # Meetings CRUD, upload parsing, search, export & skills
+│   │   │   ├── segments.py           # Transcript segment edits, speaker rename & comments
+│   │   │   ├── action_items.py       # Per-meeting action item CRUD
+│   │   │   ├── tags.py               # Workspace tags router
+│   │   │   └── workspace.py          # Channels, trackers, skills, tasks, analytics, AskFred & LLM config
+│   │   └── services/
+│   │       ├── auth_service.py       # PBKDF2 hashing & HMAC-SHA256 Edge-compatible JWT tokens
+│   │       ├── transcript_parser.py  # Plain-text, VTT, SRT & JSON speaker transcript parser
+│   │       ├── meeting_service.py    # Transactional meeting ingestion & cascade queries
+│   │       ├── ai_analyzer.py        # Gemini/Groq/OpenRouter LLM dispatcher + grounded NLP fallback
+│   │       └── seed_data.py          # Realistic initial meetings, channels, skills & playlists
+│   └── tests/
+│       └── test_api.py               # End-to-end FastAPI + SQLite API integration test suite
+└── frontend/
+    └── src/
+        ├── middleware.ts             # Next.js Edge auth & onboarding route guard (Web Crypto HMAC)
+        ├── lib/                      # Typed API client (api.ts) & formatting helpers (format.ts)
+        ├── types/                    # Shared TypeScript interfaces matching backend Pydantic schemas
+        ├── app/                      # Next.js App Router pages (/, /login, /onboarding, /home, /meetings, /soundbites, /askfred, /ai-apps, /analytics, /tasks, /status, /integrations, /settings, /team, /topics)
+        └── components/               # Feature-grouped UI (landing, auth, home, layout, meetings, notepad, modals, settings, providers)
+```
+
+---
+
 ## Tech Stack
 
 | Layer | Technology |

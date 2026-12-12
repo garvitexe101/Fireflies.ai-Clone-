@@ -21,12 +21,7 @@ interface EditMeetingModalProps {
   onSaved: () => void;
 }
 
-export function EditMeetingModal({
-  open,
-  meeting,
-  onClose,
-  onSaved,
-}: EditMeetingModalProps) {
+export function EditMeetingModal({ open, meeting, onClose, onSaved }: EditMeetingModalProps) {
   const { toast } = useApp();
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
@@ -39,7 +34,10 @@ export function EditMeetingModal({
 
   useEffect(() => {
     if (open) {
-      api.listChannels().then(setChannels).catch(() => {});
+      api
+        .listChannels()
+        .then(setChannels)
+        .catch(() => {});
     }
   }, [open]);
 
@@ -82,7 +80,7 @@ export function EditMeetingModal({
       toast(
         "Update failed",
         err instanceof Error ? err.message : "Could not save changes",
-        "error"
+        "error",
       );
     } finally {
       setSaving(false);
@@ -97,9 +95,7 @@ export function EditMeetingModal({
             <div className="w-8 h-8 rounded-xl bg-[var(--ff-lavender)] text-[var(--ff-accent)] flex items-center justify-center">
               <Pencil className="w-4 h-4" />
             </div>
-            <h2 className="text-base font-semibold text-[var(--ff-text)]">
-              Edit Meeting Details
-            </h2>
+            <h2 className="text-base font-semibold text-[var(--ff-text)]">Edit Meeting Details</h2>
           </div>
           <button
             onClick={onClose}

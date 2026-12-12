@@ -26,18 +26,78 @@ const POPULAR_APPS = [
 ];
 
 const INTEGRATIONS = [
-  { name: "Zoom", category: "Videoconferencing", desc: "Auto-join scheduled Zoom meetings and sync cloud recordings.", icon: Video },
-  { name: "Google Meet", category: "Videoconferencing", desc: "Dispatch Fred Notetaker to Google Meet calls automatically.", icon: Video },
-  { name: "Microsoft Teams", category: "Videoconferencing", desc: "Capture enterprise Teams calls and channel meetings.", icon: Video },
-  { name: "Google Calendar", category: "Calendaring", desc: "Auto-detect upcoming calls and invitees from your calendar.", icon: Calendar },
-  { name: "Microsoft Outlook", category: "Calendaring", desc: "Sync Outlook Calendar events with auto-join preferences.", icon: Calendar },
-  { name: "Slack", category: "Collaboration", desc: "Post AI Super Summaries and action items to team channels.", icon: MessageSquare },
-  { name: "HubSpot CRM", category: "CRM", desc: "Log call summaries, transcripts, and next steps directly to deals.", icon: Database },
-  { name: "Salesforce", category: "CRM", desc: "Sync BANT notes and customer call transcripts to opportunities.", icon: Database },
-  { name: "Notion", category: "Project Management", desc: "Export structured meeting notes and databases to Notion.", icon: Puzzle },
-  { name: "Linear", category: "Project Management", desc: "Create engineering issues from extracted meeting action items.", icon: Puzzle },
-  { name: "Google Drive & Dropbox", category: "Storage", desc: "Auto-archive MP4 recordings and PDF transcripts to cloud storage.", icon: FolderOpen },
-  { name: "Gmail", category: "Email", desc: "Draft follow-up emails directly from AskFred inside your inbox.", icon: Mail },
+  {
+    name: "Zoom",
+    category: "Videoconferencing",
+    desc: "Auto-join scheduled Zoom meetings and sync cloud recordings.",
+    icon: Video,
+  },
+  {
+    name: "Google Meet",
+    category: "Videoconferencing",
+    desc: "Dispatch Fred Notetaker to Google Meet calls automatically.",
+    icon: Video,
+  },
+  {
+    name: "Microsoft Teams",
+    category: "Videoconferencing",
+    desc: "Capture enterprise Teams calls and channel meetings.",
+    icon: Video,
+  },
+  {
+    name: "Google Calendar",
+    category: "Calendaring",
+    desc: "Auto-detect upcoming calls and invitees from your calendar.",
+    icon: Calendar,
+  },
+  {
+    name: "Microsoft Outlook",
+    category: "Calendaring",
+    desc: "Sync Outlook Calendar events with auto-join preferences.",
+    icon: Calendar,
+  },
+  {
+    name: "Slack",
+    category: "Collaboration",
+    desc: "Post AI Super Summaries and action items to team channels.",
+    icon: MessageSquare,
+  },
+  {
+    name: "HubSpot CRM",
+    category: "CRM",
+    desc: "Log call summaries, transcripts, and next steps directly to deals.",
+    icon: Database,
+  },
+  {
+    name: "Salesforce",
+    category: "CRM",
+    desc: "Sync BANT notes and customer call transcripts to opportunities.",
+    icon: Database,
+  },
+  {
+    name: "Notion",
+    category: "Project Management",
+    desc: "Export structured meeting notes and databases to Notion.",
+    icon: Puzzle,
+  },
+  {
+    name: "Linear",
+    category: "Project Management",
+    desc: "Create engineering issues from extracted meeting action items.",
+    icon: Puzzle,
+  },
+  {
+    name: "Google Drive & Dropbox",
+    category: "Storage",
+    desc: "Auto-archive MP4 recordings and PDF transcripts to cloud storage.",
+    icon: FolderOpen,
+  },
+  {
+    name: "Gmail",
+    category: "Email",
+    desc: "Draft follow-up emails directly from AskFred inside your inbox.",
+    icon: Mail,
+  },
 ];
 
 export default function IntegrationsPage() {
@@ -47,7 +107,7 @@ export default function IntegrationsPage() {
 
   const categories = useMemo(
     () => ["All", ...Array.from(new Set(INTEGRATIONS.map((i) => i.category)))],
-    []
+    [],
   );
 
   const filtered = useMemo(() => {
@@ -93,7 +153,7 @@ export default function IntegrationsPage() {
                   toast(
                     `${app.name} — Coming Soon`,
                     "Live OAuth connectors are mocked as placeholders in this release.",
-                    "info"
+                    "info",
                   )
                 }
                 className="rounded-xl border border-[var(--ff-border)] bg-[var(--ff-surface)] hover:border-[var(--ff-accent)] p-3 text-left transition cursor-pointer"
@@ -168,7 +228,7 @@ export default function IntegrationsPage() {
                     toast(
                       `${item.name} Integration — Coming Soon`,
                       "External OAuth integrations are mocked as placeholders in this release.",
-                      "info"
+                      "info",
                     )
                   }
                   className="px-3 py-1.5 rounded-lg border border-[var(--ff-border)] hover:border-[var(--ff-accent)] text-xs font-semibold text-[var(--ff-text)] shrink-0 cursor-pointer"

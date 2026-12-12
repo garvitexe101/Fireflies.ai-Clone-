@@ -48,9 +48,11 @@ interface SmartSearchDrawerProps {
   onClose: () => void;
 }
 
-const METRICS_RE = /\b\d+(?:\.\d+)?%|\$\d+|\b\d+\s?(?:ms|milliseconds|seconds|minutes|hours|seats|days|weeks)\b/i;
+const METRICS_RE =
+  /\b\d+(?:\.\d+)?%|\$\d+|\b\d+\s?(?:ms|milliseconds|seconds|minutes|hours|seats|days|weeks)\b/i;
 const TASKS_RE = /\b(?:will|i'll|we'll|need to|let's|action|follow up|ship|send|draft)\b/i;
-const DATES_RE = /\b(?:monday|tuesday|wednesday|thursday|friday|tomorrow|today|next week|q[1-4]|month|year)\b/i;
+const DATES_RE =
+  /\b(?:monday|tuesday|wednesday|thursday|friday|tomorrow|today|next week|q[1-4]|month|year)\b/i;
 
 export function SmartAskPanel({
   section,
@@ -73,7 +75,10 @@ export function SmartAskPanel({
 
   useEffect(() => {
     if (section === "soundbites" && playlists.length === 0) {
-      api.listPlaylists().then(setPlaylists).catch(() => undefined);
+      api
+        .listPlaylists()
+        .then(setPlaylists)
+        .catch(() => undefined);
     }
   }, [section, playlists.length]);
 
@@ -99,7 +104,7 @@ export function SmartAskPanel({
   const speakerMetrics = useMemo(() => {
     const totalTalk = Math.max(
       1,
-      participants.reduce((sum, p) => sum + p.talk_time_seconds, 0)
+      participants.reduce((sum, p) => sum + p.talk_time_seconds, 0),
     );
     return participants.map((p) => {
       const spkSegs = segments.filter((s) => s.speaker_name === p.name);
@@ -115,7 +120,7 @@ export function SmartAskPanel({
     return topicTrackers.map((tr) => {
       const kws = tr.keywords.map((k) => k.toLowerCase());
       const matchedSegs = segments.filter((s) =>
-        kws.some((kw) => s.text.toLowerCase().includes(kw))
+        kws.some((kw) => s.text.toLowerCase().includes(kw)),
       );
       return { ...tr, count: matchedSegs.length };
     });
@@ -124,7 +129,7 @@ export function SmartAskPanel({
   const soundbites = segments.filter((s) => s.is_soundbite);
   const bookmarks = segments.filter((s) => s.is_highlighted);
   const allComments = segments.flatMap((s) =>
-    s.comments.map((c) => ({ ...c, start_time: s.start_time, segment_text: s.text }))
+    s.comments.map((c) => ({ ...c, start_time: s.start_time, segment_text: s.text })),
   );
 
   const handleRemoveSoundbite = async (seg: TranscriptSegment) => {
@@ -196,10 +201,34 @@ export function SmartAskPanel({
               </div>
               <div className="grid grid-cols-2 gap-2">
                 {[
-                  { id: "metrics" as const, label: "Metrics", count: filterCounts.metrics, icon: BarChart2, color: "text-[#6938EF]" },
-                  { id: "tasks" as const, label: "Tasks", count: filterCounts.tasks, icon: CheckSquare, color: "text-[#15B79E]" },
-                  { id: "questions" as const, label: "Questions", count: filterCounts.questions, icon: HelpCircle, color: "text-amber-500" },
-                  { id: "dates" as const, label: "Dates", count: filterCounts.dates, icon: CalendarClock, color: "text-sky-500" },
+                  {
+                    id: "metrics" as const,
+                    label: "Metrics",
+                    count: filterCounts.metrics,
+                    icon: BarChart2,
+                    color: "text-[#6938EF]",
+                  },
+                  {
+                    id: "tasks" as const,
+                    label: "Tasks",
+                    count: filterCounts.tasks,
+                    icon: CheckSquare,
+                    color: "text-[#15B79E]",
+                  },
+                  {
+                    id: "questions" as const,
+                    label: "Questions",
+                    count: filterCounts.questions,
+                    icon: HelpCircle,
+                    color: "text-amber-500",
+                  },
+                  {
+                    id: "dates" as const,
+                    label: "Dates",
+                    count: filterCounts.dates,
+                    icon: CalendarClock,
+                    color: "text-sky-500",
+                  },
                 ].map((f) => {
                   const Icon = f.icon;
                   const active = activeAiFilter === f.id;
@@ -234,9 +263,24 @@ export function SmartAskPanel({
                 </h3>
                 <div className="space-y-2">
                   {[
-                    { label: "Positive", pct: sentiment.positive, dot: "bg-[#15B79E]", bar: "bg-[#15B79E]" },
-                    { label: "Neutral", pct: sentiment.neutral, dot: "bg-slate-400", bar: "bg-slate-400" },
-                    { label: "Negative", pct: sentiment.negative, dot: "bg-[#FE5858]", bar: "bg-[#FE5858]" },
+                    {
+                      label: "Positive",
+                      pct: sentiment.positive,
+                      dot: "bg-[#15B79E]",
+                      bar: "bg-[#15B79E]",
+                    },
+                    {
+                      label: "Neutral",
+                      pct: sentiment.neutral,
+                      dot: "bg-slate-400",
+                      bar: "bg-slate-400",
+                    },
+                    {
+                      label: "Negative",
+                      pct: sentiment.negative,
+                      dot: "bg-[#FE5858]",
+                      bar: "bg-[#FE5858]",
+                    },
                   ].map((row) => (
                     <div key={row.label} className="space-y-1">
                       <div className="flex items-center justify-between text-xs">
@@ -249,7 +293,10 @@ export function SmartAskPanel({
                         </span>
                       </div>
                       <div className="h-1.5 rounded-full bg-[var(--ff-surface-muted)] overflow-hidden">
-                        <div style={{ width: `${row.pct}%` }} className={`h-full rounded-full ${row.bar}`} />
+                        <div
+                          style={{ width: `${row.pct}%` }}
+                          className={`h-full rounded-full ${row.bar}`}
+                        />
                       </div>
                     </div>
                   ))}
@@ -359,9 +406,7 @@ export function SmartAskPanel({
                   return (
                     <button
                       key={tr.id}
-                      onClick={() =>
-                        onSelectTrackerKeyword(active ? "" : firstKw)
-                      }
+                      onClick={() => onSelectTrackerKeyword(active ? "" : firstKw)}
                       className={`w-full flex items-center justify-between rounded-lg border px-2.5 py-2 text-xs transition cursor-pointer ${
                         active
                           ? "border-[var(--ff-accent)] bg-[var(--ff-lavender)] text-[var(--ff-accent)]"
@@ -385,7 +430,8 @@ export function SmartAskPanel({
           <div className="space-y-2.5">
             {soundbites.length === 0 ? (
               <p className="text-xs text-[var(--ff-text-muted)] text-center py-8">
-                No soundbites yet. Click the Bookmark icon on any transcript line to clip a soundbite.
+                No soundbites yet. Click the Bookmark icon on any transcript line to clip a
+                soundbite.
               </p>
             ) : (
               soundbites.map((sb) => (

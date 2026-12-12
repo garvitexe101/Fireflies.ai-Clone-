@@ -3,7 +3,16 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { ArrowRight, ArrowUp, KeyRound, Lock, Loader2, Mail, Sparkles, UserPlus } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUp,
+  KeyRound,
+  Lock,
+  Loader2,
+  Mail,
+  Sparkles,
+  UserPlus,
+} from "lucide-react";
 import { api } from "@/lib/api";
 import { useApp } from "@/components/providers/AppProviders";
 import type { AuthResponse } from "@/types/meeting";
@@ -46,9 +55,7 @@ export function FirefliesLoginView({ initialMode = "demo" }: { initialMode?: Aut
     setLoading(true);
     try {
       const targetEmail =
-        provider === "sso" && ssoEmail.trim()
-          ? ssoEmail.trim()
-          : "alex@arcfront.dev";
+        provider === "sso" && ssoEmail.trim() ? ssoEmail.trim() : "alex@arcfront.dev";
       const res = await api.oauthDemo({
         provider,
         email: targetEmail,
@@ -118,7 +125,8 @@ export function FirefliesLoginView({ initialMode = "demo" }: { initialMode?: Aut
               <p className="text-[11px] text-[#98A2B3] mt-3 leading-relaxed">
                 By clicking &ldquo;Continue&rdquo;, you agree to our{" "}
                 <span className="underline text-[#D0D5DD]">Terms of Service</span>, acknowledge{" "}
-                <span className="underline text-[#D0D5DD]">Privacy Policy</span> &amp; consent to Fireflies recording and using your voice data to provide Fireflies&apos; services.
+                <span className="underline text-[#D0D5DD]">Privacy Policy</span> &amp; consent to
+                Fireflies recording and using your voice data to provide Fireflies&apos; services.
               </p>
             </div>
 
@@ -272,9 +280,7 @@ export function FirefliesLoginView({ initialMode = "demo" }: { initialMode?: Aut
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-[#98A2B3] mb-1">
-                    Password
-                  </label>
+                  <label className="block text-xs font-medium text-[#98A2B3] mb-1">Password</label>
                   <input
                     type="password"
                     required
@@ -352,7 +358,8 @@ export function FirefliesLoginView({ initialMode = "demo" }: { initialMode?: Aut
               <div className="space-y-2 text-xs">
                 <p className="font-semibold text-sky-400">🚀 Priorities: 00:00 - 10:12</p>
                 <p className="text-[#D0D5DD] leading-relaxed">
-                  • Launch Q4 website refresh and sync product launch timelines with sales enablement.
+                  • Launch Q4 website refresh and sync product launch timelines with sales
+                  enablement.
                 </p>
                 <div className="h-2 w-4/5 rounded-full bg-white/10" />
                 <div className="h-2 w-3/5 rounded-full bg-white/10" />
@@ -402,7 +409,8 @@ export function FirefliesLoginView({ initialMode = "demo" }: { initialMode?: Aut
             </div>
 
             <h3 className="text-base font-medium text-white leading-snug">
-              &ldquo;Fireflies keeps me 100% present in meetings without losing any of the details.&rdquo;
+              &ldquo;Fireflies keeps me 100% present in meetings without losing any of the
+              details.&rdquo;
             </h3>
 
             <div className="flex items-center gap-2.5">

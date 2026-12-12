@@ -1,8 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 
 const SESSION_COOKIE_NAME = "ff_session";
-const AUTH_SECRET =
-  process.env.AUTH_SECRET || "fireflies-clone-dev-secret-change-in-prod";
+const AUTH_SECRET = process.env.AUTH_SECRET || "fireflies-clone-dev-secret-change-in-prod";
 
 const PROTECTED_PREFIXES = [
   "/home",
@@ -54,14 +53,14 @@ async function verifySessionToken(token: string): Promise<SessionPayload | null>
       encoder.encode(AUTH_SECRET),
       { name: "HMAC", hash: "SHA-256" },
       false,
-      ["verify"]
+      ["verify"],
     );
 
     const valid = await crypto.subtle.verify(
       "HMAC",
       key,
       base64UrlToBuffer(sigB64),
-      encoder.encode(`${headerB64}.${payloadB64}`)
+      encoder.encode(`${headerB64}.${payloadB64}`),
     );
     if (!valid) return null;
 
@@ -78,16 +77,12 @@ async function verifySessionToken(token: string): Promise<SessionPayload | null>
 function buildRedirectUrl(
   request: NextRequest,
   pathname: string,
-  searchParamsPatch?: Record<string, string>
+  searchParamsPatch?: Record<string, string>,
 ): URL {
   const host =
-    request.headers.get("x-forwarded-host") ||
-    request.headers.get("host") ||
-    request.nextUrl.host;
+    request.headers.get("x-forwarded-host") || request.headers.get("host") || request.nextUrl.host;
   const proto =
-    request.headers.get("x-forwarded-proto") ||
-    request.nextUrl.protocol.replace(":", "") ||
-    "http";
+    request.headers.get("x-forwarded-proto") || request.nextUrl.protocol.replace(":", "") || "http";
   const url = new URL(pathname, `${proto}://${host}`);
   if (searchParamsPatch) {
     for (const [k, v] of Object.entries(searchParamsPatch)) {
@@ -104,7 +99,7 @@ export async function middleware(request: NextRequest) {
   const isAuthenticated = Boolean(session);
 
   const isProtected = PROTECTED_PREFIXES.some(
-    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
+    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
   );
 
   // 1. Block unauthenticated visitors from protected routes
@@ -113,7 +108,7 @@ export async function middleware(request: NextRequest) {
     const loginUrl = buildRedirectUrl(
       request,
       "/login",
-      nextPath && nextPath !== "/home" ? { next: nextPath } : undefined
+      nextPath && nextPath !== "/home" ? { next: nextPath } : undefined,
     );
     const response = NextResponse.redirect(loginUrl);
     if (token) response.cookies.delete(SESSION_COOKIE_NAME);
@@ -132,7 +127,7 @@ export async function middleware(request: NextRequest) {
     const onbUrl = buildRedirectUrl(
       request,
       "/onboarding",
-      targetPath && targetPath !== "/home" ? { next: targetPath } : undefined
+      targetPath && targetPath !== "/home" ? { next: targetPath } : undefined,
     );
     return NextResponse.redirect(onbUrl);
   }
@@ -142,11 +137,7 @@ export async function middleware(request: NextRequest) {
     const nextParam = request.nextUrl.searchParams.get("next");
     if (!session.onboarded) {
       return NextResponse.redirect(
-        buildRedirectUrl(
-          request,
-          "/onboarding",
-          nextParam ? { next: nextParam } : undefined
-        )
+        buildRedirectUrl(request, "/onboarding", nextParam ? { next: nextParam } : undefined),
       );
     }
     if (nextParam && nextParam.startsWith("/") && !nextParam.startsWith("//")) {
@@ -160,7 +151,7 @@ export async function middleware(request: NextRequest) {
     const preview = request.nextUrl.searchParams.get("preview");
     if (preview !== "landing") {
       return NextResponse.redirect(
-        buildRedirectUrl(request, session.onboarded ? "/home" : "/onboarding")
+        buildRedirectUrl(request, session.onboarded ? "/home" : "/onboarding"),
       );
     }
   }

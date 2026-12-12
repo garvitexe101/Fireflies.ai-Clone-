@@ -11,7 +11,7 @@ function renderInlineBold(line: string) {
       </strong>
     ) : (
       part
-    )
+    ),
   );
 }
 

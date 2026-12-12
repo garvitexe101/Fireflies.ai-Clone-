@@ -193,7 +193,7 @@ export const api = {
       is_starred?: boolean;
       participants?: string[];
       tags?: string[];
-    }
+    },
   ): Promise<MeetingDetail> {
     return request<MeetingDetail>(`/api/meetings/${id}`, {
       method: "PATCH",
@@ -207,7 +207,7 @@ export const api = {
 
   findAndReplace(
     meetingId: number,
-    payload: { find_text: string; replace_text: string; case_sensitive?: boolean }
+    payload: { find_text: string; replace_text: string; case_sensitive?: boolean },
   ): Promise<{ replaced_segments: number }> {
     return request<{ replaced_segments: number }>(`/api/meetings/${meetingId}/find-replace`, {
       method: "POST",
@@ -222,7 +222,7 @@ export const api = {
       keywords?: string[];
       template_name?: string;
       user_rating?: number;
-    }
+    },
   ): Promise<Summary> {
     return request<Summary>(`/api/meetings/${meetingId}/summary`, {
       method: "PATCH",
@@ -233,7 +233,7 @@ export const api = {
   regenerateSummary(meetingId: number, templateName = "General Summary"): Promise<Summary> {
     return request<Summary>(
       `/api/meetings/${meetingId}/summary/regenerate?template_name=${encodeURIComponent(templateName)}`,
-      { method: "POST" }
+      { method: "POST" },
     );
   },
 
@@ -263,7 +263,7 @@ export const api = {
 
   addSegment(
     meetingId: number,
-    payload: { speaker_name: string; start_time: number; end_time: number; text: string }
+    payload: { speaker_name: string; start_time: number; end_time: number; text: string },
   ): Promise<TranscriptSegment> {
     return request<TranscriptSegment>(`/api/meetings/${meetingId}/segments`, {
       method: "POST",
@@ -279,7 +279,7 @@ export const api = {
       is_highlighted?: boolean;
       is_soundbite?: boolean;
       soundbite_title?: string | null;
-    }
+    },
   ): Promise<TranscriptSegment> {
     return request<TranscriptSegment>(`/api/segments/${segmentId}`, {
       method: "PATCH",
@@ -296,7 +296,7 @@ export const api = {
 
   addComment(
     segmentId: number,
-    payload: { author_name: string; content: string }
+    payload: { author_name: string; content: string },
   ): Promise<SegmentComment> {
     return request<SegmentComment>(`/api/segments/${segmentId}/comments`, {
       method: "POST",
@@ -316,7 +316,7 @@ export const api = {
       due_date?: string;
       priority?: "low" | "medium" | "high";
       timestamp_ref?: number;
-    }
+    },
   ): Promise<ActionItem> {
     return request<ActionItem>(`/api/meetings/${meetingId}/action-items`, {
       method: "POST",
@@ -332,7 +332,7 @@ export const api = {
       due_date?: string;
       priority?: "low" | "medium" | "high";
       is_completed?: boolean;
-    }
+    },
   ): Promise<ActionItem> {
     return request<ActionItem>(`/api/action-items/${itemId}`, {
       method: "PATCH",
@@ -409,7 +409,7 @@ export const api = {
 
   updateSkill(
     id: number,
-    payload: { is_active?: boolean; name?: string; description?: string; prompt_template?: string }
+    payload: { is_active?: boolean; name?: string; description?: string; prompt_template?: string },
   ): Promise<AISkill> {
     return request<AISkill>(`/api/skills/${id}`, {
       method: "PATCH",

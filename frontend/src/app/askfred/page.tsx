@@ -30,7 +30,12 @@ export default function AskFredPage() {
   const [connectors, setConnectors] = useState<AskConnector[]>([
     { id: "c-gdrive", name: "Google Drive Specs", endpoint: "gdrive://workspace", enabled: true },
     { id: "c-notion", name: "Notion Wiki", endpoint: "https://mcp.notion.so/sse", enabled: true },
-    { id: "c-linear", name: "Linear Issues", endpoint: "https://mcp.linear.app/sse", enabled: false },
+    {
+      id: "c-linear",
+      name: "Linear Issues",
+      endpoint: "https://mcp.linear.app/sse",
+      enabled: false,
+    },
   ]);
   const [connectorModalOpen, setConnectorModalOpen] = useState(false);
   const [newConnName, setNewConnName] = useState("");
@@ -46,7 +51,10 @@ export default function AskFredPage() {
   ]);
 
   useEffect(() => {
-    api.listMeetings({ sort: "newest" }).then(setMeetings).catch(() => {});
+    api
+      .listMeetings({ sort: "newest" })
+      .then(setMeetings)
+      .catch(() => {});
   }, []);
 
   useEffect(() => {
@@ -148,7 +156,7 @@ export default function AskFredPage() {
                   type="button"
                   onClick={() =>
                     setConnectors((prev) =>
-                      prev.map((c) => (c.id === conn.id ? { ...c, enabled: !c.enabled } : c))
+                      prev.map((c) => (c.id === conn.id ? { ...c, enabled: !c.enabled } : c)),
                     )
                   }
                   className={`w-full flex items-center justify-between rounded-xl border px-3 py-2 text-xs transition cursor-pointer ${
@@ -314,7 +322,9 @@ export default function AskFredPage() {
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="w-full max-w-md rounded-2xl border border-[var(--ff-border)] bg-[var(--ff-surface)] shadow-2xl p-5 space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="text-base font-bold text-[var(--ff-text)]">Add Custom MCP Connector</h3>
+              <h3 className="text-base font-bold text-[var(--ff-text)]">
+                Add Custom MCP Connector
+              </h3>
               <button
                 type="button"
                 onClick={() => setConnectorModalOpen(false)}

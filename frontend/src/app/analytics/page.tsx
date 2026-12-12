@@ -27,8 +27,7 @@ function DeltaBadge({ value, invertGood = false }: { value: number; invertGood?:
         isGood ? "text-[#15B79E]" : "text-[#FE5858]"
       }`}
     >
-      {Math.abs(value)}%
-      {isUp ? <ArrowUp className="w-3 h-3" /> : <ArrowDown className="w-3 h-3" />}
+      {Math.abs(value)}%{isUp ? <ArrowUp className="w-3 h-3" /> : <ArrowDown className="w-3 h-3" />}
     </span>
   );
 }
@@ -80,7 +79,14 @@ export default function AnalyticsPage() {
   const handleExportCsv = () => {
     if (!data) return;
     const rows = [
-      ["Speaker", "Conversations", "Prev Conversations", "Talk Time (sec)", "Word Count", "Avg WPM"],
+      [
+        "Speaker",
+        "Conversations",
+        "Prev Conversations",
+        "Talk Time (sec)",
+        "Word Count",
+        "Avg WPM",
+      ],
       ...data.speaker_stats.map((s) => [
         s.name,
         String(s.conversations),
@@ -103,11 +109,11 @@ export default function AnalyticsPage() {
 
   const maxConvos = Math.max(
     1,
-    ...(data?.speaker_stats.flatMap((s) => [s.conversations, s.prev_conversations]) || [1])
+    ...(data?.speaker_stats.flatMap((s) => [s.conversations, s.prev_conversations]) || [1]),
   );
   const maxTalk = Math.max(
     1,
-    ...(data?.speaker_stats.flatMap((s) => [s.talk_time_seconds, s.prev_talk_time_seconds]) || [1])
+    ...(data?.speaker_stats.flatMap((s) => [s.talk_time_seconds, s.prev_talk_time_seconds]) || [1]),
   );
 
   const avgConvoPerTeammate = data?.speaker_stats.length
@@ -441,7 +447,9 @@ export default function AnalyticsPage() {
                           </span>
                           <div className="min-w-0">
                             <p className="truncate font-medium text-[var(--ff-text)]">{sp.name}</p>
-                            <p className="text-[10px] text-[var(--ff-text-muted)]">{sp.avg_wpm} WPM</p>
+                            <p className="text-[10px] text-[var(--ff-text-muted)]">
+                              {sp.avg_wpm} WPM
+                            </p>
                           </div>
                         </div>
 
@@ -483,7 +491,8 @@ export default function AnalyticsPage() {
             <div className="rounded-xl border border-sky-200 dark:border-sky-500/30 bg-sky-50 dark:bg-sky-500/10 px-4 py-2.5 flex items-center gap-2.5 text-xs text-sky-900 dark:text-sky-200">
               <Info className="w-4 h-4 text-sky-600 dark:text-sky-400 shrink-0" />
               <span>
-                Any meeting with labelled speaker names will automatically have analytics tracked across conversations, including WPM, talk ratios, questions, and monologues.
+                Any meeting with labelled speaker names will automatically have analytics tracked
+                across conversations, including WPM, talk ratios, questions, and monologues.
               </span>
             </div>
 
@@ -539,11 +548,10 @@ export default function AnalyticsPage() {
             <div className="rounded-xl border border-[var(--ff-border)] bg-[var(--ff-surface)] p-5 space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <h2 className="text-sm font-bold text-[var(--ff-text)]">
-                    Topic Tracker Trends
-                  </h2>
+                  <h2 className="text-sm font-bold text-[var(--ff-text)]">Topic Tracker Trends</h2>
                   <p className="text-xs text-[var(--ff-text-muted)] mt-0.5">
-                    Tracked phrases detected across your meeting library compared to previous period.
+                    Tracked phrases detected across your meeting library compared to previous
+                    period.
                   </p>
                 </div>
                 <Link
@@ -558,7 +566,7 @@ export default function AnalyticsPage() {
                 {data.topic_tracker_stats.map((tr) => {
                   const maxMentions = Math.max(
                     1,
-                    ...data.topic_tracker_stats.map((x) => x.mention_count)
+                    ...data.topic_tracker_stats.map((x) => x.mention_count),
                   );
                   const pct = Math.round((tr.mention_count / maxMentions) * 100);
                   return (

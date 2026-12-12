@@ -2,17 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import {
-  LayoutGrid,
-  Plus,
-  Sparkles,
-  Play,
-  Loader2,
-  X,
-  Search,
-  Pencil,
-  Check,
-} from "lucide-react";
+import { LayoutGrid, Plus, Sparkles, Play, Loader2, X, Search, Pencil, Check } from "lucide-react";
 import { api } from "@/lib/api";
 import { AppShell } from "@/components/layout/AppShell";
 import { useApp } from "@/components/providers/AppProviders";
@@ -56,7 +46,7 @@ export default function AIAppsPage() {
       setMeetings(mList);
       setOutputs(outList);
       setSelectedSkill((prev) =>
-        prev ? skList.find((s) => s.id === prev.id) || skList[0] || null : skList[0] || null
+        prev ? skList.find((s) => s.id === prev.id) || skList[0] || null : skList[0] || null,
       );
       if (!targetMeetingId && mList.length > 0) setTargetMeetingId(String(mList[0].id));
     } catch {
@@ -70,7 +60,7 @@ export default function AIAppsPage() {
 
   const categories = useMemo(
     () => ["All", ...Array.from(new Set(skills.map((s) => s.category)))],
-    [skills]
+    [skills],
   );
 
   const visibleSkills = useMemo(() => {
@@ -422,9 +412,7 @@ export default function AIAppsPage() {
                   {latestResult ? (
                     <div className="rounded-xl border border-[var(--ff-lavender-border)] bg-[var(--ff-lavender)]/40 p-4 space-y-2">
                       <div className="flex items-center justify-between text-xs">
-                        <span className="font-bold text-[var(--ff-accent)]">
-                          Generated Output
-                        </span>
+                        <span className="font-bold text-[var(--ff-accent)]">Generated Output</span>
                         <Link
                           href={`/meetings/${latestResult.meeting_id}`}
                           className="text-[var(--ff-accent)] font-semibold hover:underline"

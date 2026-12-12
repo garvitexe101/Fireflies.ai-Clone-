@@ -1,15 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import {
-  FileText,
-  Upload,
-  Sparkles,
-  X,
-  ClipboardPaste,
-  PenLine,
-  Loader2,
-} from "lucide-react";
+import { FileText, Upload, Sparkles, X, ClipboardPaste, PenLine, Loader2 } from "lucide-react";
 import { api } from "@/lib/api";
 import { useApp } from "@/components/providers/AppProviders";
 import type { Channel, MeetingDetail, PlatformType } from "@/types/meeting";
@@ -41,7 +33,9 @@ export function CreateMeetingModal({
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [platform, setPlatform] = useState<PlatformType>("zoom");
-  const [channelId, setChannelId] = useState<string>(defaultChannelId ? String(defaultChannelId) : "");
+  const [channelId, setChannelId] = useState<string>(
+    defaultChannelId ? String(defaultChannelId) : "",
+  );
   const [channels, setChannels] = useState<Channel[]>([]);
   const [participants, setParticipants] = useState("Alex Rivera, Maya Lin");
   const [tags, setTags] = useState("Product, Engineering");
@@ -56,7 +50,10 @@ export function CreateMeetingModal({
 
   useEffect(() => {
     if (open) {
-      api.listChannels().then(setChannels).catch(() => {});
+      api
+        .listChannels()
+        .then(setChannels)
+        .catch(() => {});
     }
   }, [open]);
 
@@ -84,7 +81,11 @@ export function CreateMeetingModal({
 
       if (mode === "upload") {
         if (!file) {
-          toast("No file selected", "Select a .txt, .vtt, .srt, .json, or audio/video file.", "error");
+          toast(
+            "No file selected",
+            "Select a .txt, .vtt, .srt, .json, or audio/video file.",
+            "error",
+          );
           setSubmitting(false);
           return;
         }
@@ -125,14 +126,17 @@ export function CreateMeetingModal({
         });
       }
 
-      toast("Meeting created", `"${created.title}" processed with AI Super Summary & action items.`);
+      toast(
+        "Meeting created",
+        `"${created.title}" processed with AI Super Summary & action items.`,
+      );
       onCreated(created);
       resetAndClose();
     } catch (err) {
       toast(
         "Failed to create meeting",
         err instanceof Error ? err.message : "Unexpected error",
-        "error"
+        "error",
       );
     } finally {
       setSubmitting(false);

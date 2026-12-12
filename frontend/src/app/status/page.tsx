@@ -15,7 +15,10 @@ export default function MeetingStatusPage() {
   const [filter, setFilter] = useState<"all" | "active" | "completed">("all");
 
   useEffect(() => {
-    api.listMeetings({ sort: "newest" }).then(setMeetings).catch(() => {});
+    api
+      .listMeetings({ sort: "newest" })
+      .then(setMeetings)
+      .catch(() => {});
   }, []);
 
   return (
@@ -65,7 +68,8 @@ export default function MeetingStatusPage() {
                 No live calls currently in progress
               </p>
               <p className="text-xs text-[var(--ff-text-muted)]">
-                Real-time bot capture is simulated in this demo. All uploaded transcripts process immediately.
+                Real-time bot capture is simulated in this demo. All uploaded transcripts process
+                immediately.
               </p>
             </div>
           ) : (

@@ -30,7 +30,10 @@ interface EnrichedClip extends PlaylistSegmentItem {
   meeting_title?: string;
 }
 
-const ACCESS_LABELS: Record<string, { label: string; icon: React.ComponentType<{ className?: string }> }> = {
+const ACCESS_LABELS: Record<
+  string,
+  { label: string; icon: React.ComponentType<{ className?: string }> }
+> = {
   team: { label: "Team", icon: Users },
   private: { label: "Private", icon: Lock },
   public: { label: "Public Link", icon: Globe },
@@ -60,12 +63,12 @@ export default function SoundbitesPage() {
       const [pls, meetings] = await Promise.all([api.listPlaylists(), api.listMeetings()]);
       setPlaylists(pls);
       setSelectedPlaylistId((prev) =>
-        prev && pls.some((p) => p.id === prev) ? prev : pls[0]?.id ?? null
+        prev && pls.some((p) => p.id === prev) ? prev : (pls[0]?.id ?? null),
       );
 
       const meetingsWithClips = meetings.filter((m) => m.soundbite_count > 0);
       const details = await Promise.all(
-        meetingsWithClips.map((m) => api.getMeeting(m.id).catch(() => null))
+        meetingsWithClips.map((m) => api.getMeeting(m.id).catch(() => null)),
       );
 
       const clips: EnrichedClip[] = [];
@@ -91,7 +94,7 @@ export default function SoundbitesPage() {
       toast(
         "Failed to load soundbites",
         err instanceof Error ? err.message : "Could not fetch playlists.",
-        "error"
+        "error",
       );
     } finally {
       setLoading(false);
@@ -111,7 +114,7 @@ export default function SoundbitesPage() {
 
   const activePlaylist = useMemo(
     () => playlists.find((p) => p.id === selectedPlaylistId) ?? null,
-    [playlists, selectedPlaylistId]
+    [playlists, selectedPlaylistId],
   );
 
   const meetingTitleMap = useMemo(() => {
@@ -138,7 +141,7 @@ export default function SoundbitesPage() {
         (c.soundbite_title || "").toLowerCase().includes(q) ||
         c.text.toLowerCase().includes(q) ||
         c.speaker_name.toLowerCase().includes(q) ||
-        (c.meeting_title || "").toLowerCase().includes(q)
+        (c.meeting_title || "").toLowerCase().includes(q),
     );
   }, [activeView, allSoundbites, activePlaylist, meetingTitleMap, searchQuery]);
 
@@ -163,7 +166,7 @@ export default function SoundbitesPage() {
       toast(
         "Create failed",
         err instanceof Error ? err.message : "Could not create playlist.",
-        "error"
+        "error",
       );
     } finally {
       setSaving(false);
@@ -207,7 +210,7 @@ export default function SoundbitesPage() {
   const totalClipsInActive = displayedClips.length;
   const totalSeconds = displayedClips.reduce(
     (sum, c) => sum + Math.max(1, c.end_time - c.start_time),
-    0
+    0,
   );
 
   return (
@@ -234,7 +237,8 @@ export default function SoundbitesPage() {
                 Soundbites &amp; Curated Playlists
               </h1>
               <p className="text-xs text-[var(--ff-text-secondary)] mt-0.5">
-                Clip golden customer quotes, architecture decisions, and coachable call moments into shareable highlight reels.
+                Clip golden customer quotes, architecture decisions, and coachable call moments into
+                shareable highlight reels.
               </p>
             </div>
           </div>
@@ -372,7 +376,7 @@ export default function SoundbitesPage() {
                       type="button"
                       onClick={() => {
                         navigator.clipboard?.writeText(
-                          `${window.location.origin}/soundbites?playlist=${activePlaylist.id}`
+                          `${window.location.origin}/soundbites?playlist=${activePlaylist.id}`,
                         );
                         toast("Playlist link copied", "Share URL copied to clipboard.");
                       }}
@@ -386,7 +390,7 @@ export default function SoundbitesPage() {
                       type="button"
                       onClick={() =>
                         setPlayingClipId((prev) =>
-                          prev === displayedClips[0].id ? null : displayedClips[0].id
+                          prev === displayedClips[0].id ? null : displayedClips[0].id,
                         )
                       }
                       className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--ff-accent)] px-3.5 py-1.5 text-xs font-semibold text-white cursor-pointer"
@@ -415,7 +419,8 @@ export default function SoundbitesPage() {
                   <Sparkles className="w-6 h-6 text-[var(--ff-accent)] mx-auto" />
                   <p className="text-sm font-medium text-[var(--ff-text)]">No soundbites found</p>
                   <p className="text-xs text-[var(--ff-text-muted)] max-w-md mx-auto">
-                    Open any meeting transcript, click the Soundbite clip icon next to a quote, and add it directly to any playlist.
+                    Open any meeting transcript, click the Soundbite clip icon next to a quote, and
+                    add it directly to any playlist.
                   </p>
                   <Link
                     href="/meetings"
@@ -467,7 +472,8 @@ export default function SoundbitesPage() {
                                 </span>
                                 <span>·</span>
                                 <span className="font-mono text-[var(--ff-accent)]">
-                                  {formatTimestamp(clip.start_time)} - {formatTimestamp(clip.end_time)}
+                                  {formatTimestamp(clip.start_time)} -{" "}
+                                  {formatTimestamp(clip.end_time)}
                                 </span>
                                 <span className="px-1.5 py-0.5 rounded bg-[#101828] text-white font-mono text-[10px]">
                                   {duration}s
@@ -489,8 +495,8 @@ export default function SoundbitesPage() {
                               onClick={() => {
                                 navigator.clipboard?.writeText(
                                   `${window.location.origin}/meetings/${clip.meeting_id}?t=${Math.floor(
-                                    clip.start_time
-                                  )}`
+                                    clip.start_time,
+                                  )}`,
                                 );
                                 toast("Link copied", "Soundbite deep link copied.");
                               }}
@@ -502,9 +508,7 @@ export default function SoundbitesPage() {
                             {activeView === "playlist" && activePlaylist ? (
                               <button
                                 type="button"
-                                onClick={() =>
-                                  handleRemoveFromPlaylist(activePlaylist.id, clip.id)
-                                }
+                                onClick={() => handleRemoveFromPlaylist(activePlaylist.id, clip.id)}
                                 className="p-1.5 rounded-lg text-[var(--ff-text-muted)] hover:text-[#FE5858] cursor-pointer"
                                 title="Remove from playlist"
                               >
@@ -565,7 +569,9 @@ export default function SoundbitesPage() {
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="w-full max-w-md rounded-2xl border border-[var(--ff-border)] bg-[var(--ff-surface)] shadow-2xl p-5 space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="text-base font-bold text-[var(--ff-text)]">Create Soundbite Playlist</h3>
+              <h3 className="text-base font-bold text-[var(--ff-text)]">
+                Create Soundbite Playlist
+              </h3>
               <button
                 type="button"
                 onClick={() => setCreateOpen(false)}
