@@ -1,0 +1,34 @@
+# Python / Backend
+__pycache__/
+*.py[cod]
+*$py.class
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+.venv/
+venv/
+.pytest_cache/
+
+# Environment variables & secrets (keep *.env.example templates!)
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Node / Frontend
+node_modules/
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/tsconfig.tsbuildinfo
+*.tsbuildinfo
+
+# Vercel & Logs
+.vercel/
+**/.vercel/
+*.log
+npm-debug.log*
