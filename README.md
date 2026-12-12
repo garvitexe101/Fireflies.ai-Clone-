@@ -2,6 +2,8 @@
 
 A full-stack replica of **Fireflies.ai** built with **Next.js 15 (TypeScript)**, **FastAPI (Python)**, and **SQLite (SQLAlchemy 2.0)**. Recreates Fireflies's public marketing experience, demo authentication & role-based onboarding flow, Home Dashboard, `# Channels` Meetings Library, 4-part Meeting Notepad (Smart Search Rail, AI Super Summary & AI Skills, Interactive Transcript & AskFred, Synced Waveform Media Player), Soundbite Playlists, Conversation Intelligence Analytics, and Dark/Light theme.
 
+**Live Demo:** [https://fireflies-ai-clone-five.vercel.app](https://fireflies-ai-clone-five.vercel.app)  
+**GitHub Repository:** [https://github.com/garvitexe101/Fireflies.ai-Clone-](https://github.com/garvitexe101/Fireflies.ai-Clone-)  
 **Demo Workspace Credentials:** `alex@arcfront.dev` / `fireflies123` (or click **Continue with Demo Workspace** on `/login`).
 
 ---
@@ -35,7 +37,7 @@ A full-stack replica of **Fireflies.ai** built with **Next.js 15 (TypeScript)**,
 │       └── test_api.py               # End-to-end FastAPI + SQLite API integration test suite
 └── frontend/
     └── src/
-        ├── middleware.ts             # Next.js Edge auth & onboarding route guard (Web Crypto HMAC)
+        ├── middleware.ts             # Next.js Middleware (Node.js runtime) auth & onboarding guard (Web Crypto HMAC)
         ├── lib/                      # Typed API client (api.ts) & formatting helpers (format.ts)
         ├── types/                    # Shared TypeScript interfaces matching backend Pydantic schemas
         ├── app/                      # Next.js App Router pages (/, /login, /onboarding, /home, /meetings, /soundbites, /askfred, /ai-apps, /analytics, /tasks, /status, /integrations, /settings, /team, /topics)
@@ -49,7 +51,7 @@ A full-stack replica of **Fireflies.ai** built with **Next.js 15 (TypeScript)**,
 | Layer | Technology |
 | --- | --- |
 | **Frontend** | Next.js 15 (App Router, TypeScript), Tailwind CSS v4, Lucide Icons |
-| **Auth Middleware** | Next.js Edge Middleware (`Web Crypto HMAC-SHA256`) + HTTPOnly session cookie |
+| **Auth Middleware** | Next.js Middleware (`runtime: "nodejs"`, `Web Crypto HMAC-SHA256`) + HTTPOnly session cookie |
 | **Backend** | Python 3.13, FastAPI, Pydantic v2, SQLAlchemy 2.0, `httpx` |
 | **Database** | SQLite with WAL mode & foreign-key enforcement (`PRAGMA foreign_keys=ON`) |
 | **AI & LLM Engine** | Multi-provider LLM dispatcher (Google Gemini `gemini-3.5-flash-lite`, Groq Llama 3.3 70B, OpenRouter `:free`, OpenAI) + deterministic offline NLP fallback |
@@ -61,7 +63,7 @@ A full-stack replica of **Fireflies.ai** built with **Next.js 15 (TypeScript)**,
 
 ```mermaid
 flowchart LR
-  Browser["Browser (React UI)"] -->|"Page Routes"| Middleware["Next.js Edge Middleware\n(Verify HMAC-SHA256 Cookie)"]
+  Browser["Browser (React UI)"] -->|"Page Routes"| Middleware["Next.js Middleware\n(Verify HMAC-SHA256 Cookie)"]
   Middleware -->|"Authorized"| Frontend["Next.js 15 App Router"]
   Middleware -->|"Unauthenticated / Un-onboarded"| AuthGate["/login or /onboarding"]
   Frontend -->|"/api/* (Same-Origin Rewrite)"| API["FastAPI Backend (/api)"]
@@ -74,7 +76,7 @@ flowchart LR
 
 ### Key Architectural Decisions
 - **Same-Origin `/api/*` Routing**: Next.js rewrites (`next.config.ts` locally, `vercel.json` Services rewrites in production) proxy browser API calls cleanly on the same domain so HTTPOnly `ff_session` cookies share effortlessly between Next.js Middleware and FastAPI without CORS cookie issues.
-- **Role-Based Onboarding Gate**: Newly registered users start with `onboarding_completed = false`, embedded directly inside the signed JWT payload (`"onboarded": false`). Edge Middleware redirects them to `/onboarding` until they choose their role, tools, and language.
+- **Role-Based Onboarding Gate**: Newly registered users start with `onboarding_completed = false`, embedded directly inside the signed JWT payload (`"onboarded": false`). Next.js Middleware redirects them to `/onboarding` until they choose their role, tools, and language.
 - **Modular Transcript Parsing & Multi-Format Export**: Supports uploading `.txt`, `.vtt`, `.srt`, and `.json` files alongside raw pasted speaker text cleanly parsed by `transcript_parser.py`, plus client/server exporting to `.md`, `.txt`, `.json`, `.srt`, `.csv`, and printable PDF.
 - **Unified LLM Dispatcher + Deterministic Fallback**: If a Gemini (`AQ.` / `AIza`), Groq, or OpenRouter API key is provided, summaries, skills, and AskFred Q&A use live LLM inference with strict timestamp normalization (`_to_seconds`). When no API key is set, the built-in grounded NLP engine powers every AI route seamlessly.
 
