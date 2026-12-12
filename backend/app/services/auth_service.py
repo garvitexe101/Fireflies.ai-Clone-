@@ -7,10 +7,13 @@ import hashlib
 import hmac
 import json
 import os
+import secrets
 import time
 from typing import Any
 
 from fastapi import Depends, HTTPException, Request, status
+from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.config import get_settings
@@ -102,6 +105,44 @@ def extract_token_from_request(request: Request) -> str | None:
     return None
 
 
+def _hydrate_vercel_ephemeral_user(db: Session, payload: dict[str, Any]) -> User | None:
+    """Reconcile a valid signed session across ephemeral Vercel /tmp SQLite containers."""
+    if not os.environ.get("VERCEL"):
+        return None
+    email = str(payload.get("email") or "").strip().lower()
+    if not email:
+        return None
+    existing = db.scalar(select(User).where(User.email == email))
+    if existing:
+        existing.onboarding_completed = bool(payload.get("onboarded", existing.onboarding_completed))
+        if payload.get("role"):
+            existing.role = str(payload["role"])
+        db.commit()
+        db.refresh(existing)
+        return existing
+
+    name = str(payload.get("name") or email.split("@")[0].replace(".", " ").title()).strip()
+    role = str(payload.get("role") or "Product Manager").strip()
+    user = User(
+        name=name,
+        email=email,
+        password_hash=hash_password(secrets.token_hex(16)),
+        role=role,
+        avatar_color="#6938EF",
+        auth_provider="email",
+        onboarding_completed=bool(payload.get("onboarded", False)),
+        api_key=f"ff_live_{secrets.token_hex(12)}",
+    )
+    try:
+        db.add(user)
+        db.commit()
+        db.refresh(user)
+        return user
+    except IntegrityError:
+        db.rollback()
+        return db.scalar(select(User).where(User.email == email))
+
+
 def get_current_user(request: Request, db: Session = Depends(get_db)) -> User:
     """FastAPI dependency enforcing an authenticated session."""
     token = extract_token_from_request(request)
@@ -116,7 +157,20 @@ def get_current_user(request: Request, db: Session = Depends(get_db)) -> User:
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid or expired session.",
         )
-    user = db.get(User, int(payload["sub"]))
+    email = str(payload.get("email") or "").strip().lower()
+    user = (
+        db.scalar(select(User).where(User.email == email))
+        if email
+        else db.get(User, int(payload["sub"]))
+    )
+    if user and os.environ.get("VERCEL") and payload.get("onboarded") and not user.onboarding_completed:
+        user.onboarding_completed = True
+        if payload.get("role"):
+            user.role = str(payload["role"])
+        db.commit()
+        db.refresh(user)
+    if not user:
+        user = _hydrate_vercel_ephemeral_user(db, payload)
     if not user:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
