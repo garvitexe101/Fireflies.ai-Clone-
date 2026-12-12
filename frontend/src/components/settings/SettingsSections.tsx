@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   Bell,
@@ -34,6 +34,36 @@ type PersistPrefsFn = (
   successMsg?: string,
 ) => Promise<void>;
 
+function usePersistedSetting<T>(
+  storageKey: string,
+  initialValue: T,
+): [T, React.Dispatch<React.SetStateAction<T>>] {
+  const [value, setValue] = useState<T>(initialValue);
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(storageKey);
+      if (saved !== null) setValue(JSON.parse(saved) as T);
+    } catch {
+      // ignore storage errors in restricted contexts
+    }
+  }, [storageKey]);
+
+  const updateValue: React.Dispatch<React.SetStateAction<T>> = (updater) => {
+    setValue((prev) => {
+      const next = typeof updater === "function" ? (updater as (p: T) => T)(prev) : updater;
+      try {
+        window.localStorage.setItem(storageKey, JSON.stringify(next));
+      } catch {
+        // ignore quota errors
+      }
+      return next;
+    });
+  };
+
+  return [value, updateValue];
+}
+
 export function RecordingPrivacySection({
   user,
   saving,
@@ -51,10 +81,10 @@ export function RecordingPrivacySection({
   const [recapRecipients, setRecapRecipients] = useState(
     user?.recap_recipients || "everyone_on_invite",
   );
-  const [keepVideo, setKeepVideo] = useState(true);
-  const [keepAudio, setKeepAudio] = useState(true);
-  const [keepTranscript, setKeepTranscript] = useState(true);
-  const [keepSummary, setKeepSummary] = useState(true);
+  const [keepVideo, setKeepVideo] = usePersistedSetting("ff_pref_keep_video", true);
+  const [keepAudio, setKeepAudio] = usePersistedSetting("ff_pref_keep_audio", true);
+  const [keepTranscript, setKeepTranscript] = usePersistedSetting("ff_pref_keep_transcript", true);
+  const [keepSummary, setKeepSummary] = usePersistedSetting("ff_pref_keep_summary", true);
 
   return (
     <section className="rounded-2xl border border-[var(--ff-border)] bg-[var(--ff-surface)] p-6 space-y-5">
@@ -183,9 +213,10 @@ export function RecordingPrivacySection({
 
 export function ComplianceSection() {
   const { toast } = useApp();
-  const [chatGreeting, setChatGreeting] = useState(true);
-  const [preEmail, setPreEmail] = useState(true);
-  const [disclosureText, setDisclosureText] = useState(
+  const [chatGreeting, setChatGreeting] = usePersistedSetting("ff_pref_compliance_chat", true);
+  const [preEmail, setPreEmail] = usePersistedSetting("ff_pref_compliance_email", true);
+  const [disclosureText, setDisclosureText] = usePersistedSetting(
+    "ff_pref_compliance_text",
     "Hi everyone, Fred (Fireflies AI Notetaker) is recording and transcribing this session for shared notes.",
   );
 
@@ -257,8 +288,11 @@ export function ComplianceSection() {
 
 export function EmailAssistantSection() {
   const { toast } = useApp();
-  const [autoSend, setAutoSend] = useState(true);
-  const [actionItemsOnly, setActionItemsOnly] = useState(false);
+  const [autoSend, setAutoSend] = usePersistedSetting("ff_pref_email_autosend", true);
+  const [actionItemsOnly, setActionItemsOnly] = usePersistedSetting(
+    "ff_pref_email_action_only",
+    false,
+  );
 
   return (
     <section className="rounded-2xl border border-[var(--ff-border)] bg-[var(--ff-surface)] p-6 space-y-4">
@@ -305,8 +339,8 @@ export function EmailAssistantSection() {
 }
 
 export function LiveAssistSection() {
-  const [popout, setPopout] = useState(true);
-  const [objectionCues, setObjectionCues] = useState(true);
+  const [popout, setPopout] = usePersistedSetting("ff_pref_live_popout", true);
+  const [objectionCues, setObjectionCues] = usePersistedSetting("ff_pref_live_cues", true);
 
   return (
     <section className="rounded-2xl border border-[var(--ff-border)] bg-[var(--ff-surface)] p-6 space-y-4">
@@ -354,7 +388,7 @@ export function LiveAssistSection() {
 }
 
 export function KnowledgeBaseSection() {
-  const [sources, setSources] = useState([
+  const [sources, setSources] = usePersistedSetting("ff_pref_kb_sources", [
     { id: "kb-sec", title: "Enterprise Security & SOC2 Playbook.pdf", enabled: true },
     { id: "kb-price", title: "Q3 Pricing & Packaging Battlecard.md", enabled: true },
     { id: "kb-sop", title: "Customer Onboarding SOPs.docx", enabled: false },

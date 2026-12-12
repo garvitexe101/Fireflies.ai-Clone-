@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import secrets
 from fastapi import APIRouter, Depends, HTTPException, Response, status
 from sqlalchemy import select
@@ -29,6 +30,10 @@ from app.services.auth_service import (
 router = APIRouter(prefix="/api/auth", tags=["auth"])
 
 
+def _is_secure_cookie() -> bool:
+    return bool(os.environ.get("VERCEL"))
+
+
 def _set_session_cookie(response: Response, token: str) -> None:
     settings = get_settings()
     response.set_cookie(
@@ -37,6 +42,7 @@ def _set_session_cookie(response: Response, token: str) -> None:
         max_age=settings.session_max_age_seconds,
         httponly=True,
         samesite="lax",
+        secure=_is_secure_cookie(),
         path="/",
     )
 
@@ -187,7 +193,13 @@ def update_preferences(
 def logout(response: Response) -> dict[str, str]:
     """Clear the session cookie."""
     settings = get_settings()
-    response.delete_cookie(key=settings.session_cookie_name, path="/")
+    response.delete_cookie(
+        key=settings.session_cookie_name,
+        path="/",
+        httponly=True,
+        samesite="lax",
+        secure=_is_secure_cookie(),
+    )
     return {"status": "logged_out"}
 
 

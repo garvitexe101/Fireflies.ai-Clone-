@@ -4,6 +4,7 @@ import threading
 from contextlib import asynccontextmanager
 from fastapi import Depends, FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy.exc import IntegrityError
 
 from app.config import get_settings
 from app.database import Base, SessionLocal, engine
@@ -28,6 +29,8 @@ def ensure_database_initialized() -> None:
         db = SessionLocal()
         try:
             seed_database_if_empty(db)
+        except IntegrityError:
+            db.rollback()
         finally:
             db.close()
         _db_initialized = True

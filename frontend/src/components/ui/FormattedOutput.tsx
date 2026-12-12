@@ -2,17 +2,35 @@
 
 import React from "react";
 
-function renderInlineBold(line: string) {
-  const parts = line.split(/(\*\*[^*]+\*\*)/g);
-  return parts.map((part, idx) =>
-    part.startsWith("**") && part.endsWith("**") ? (
-      <strong key={idx} className="font-semibold text-[var(--ff-text)]">
-        {part.slice(2, -2)}
-      </strong>
-    ) : (
-      part
-    ),
-  );
+function renderInlineMarkdown(line: string) {
+  const parts = line.split(/(\*\*[^*]+\*\*|\*[^*\n]+\*|`[^`]+`)/g);
+  return parts.map((part, idx) => {
+    if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+      return (
+        <strong key={idx} className="font-semibold text-[var(--ff-text)]">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    if (part.startsWith("*") && part.endsWith("*") && part.length > 2) {
+      return (
+        <em key={idx} className="italic text-[var(--ff-text)]">
+          {part.slice(1, -1)}
+        </em>
+      );
+    }
+    if (part.startsWith("`") && part.endsWith("`") && part.length > 2) {
+      return (
+        <code
+          key={idx}
+          className="rounded bg-[var(--ff-surface-muted)] px-1 py-0.5 font-mono text-[11px] text-[var(--ff-accent)]"
+        >
+          {part.slice(1, -1)}
+        </code>
+      );
+    }
+    return part;
+  });
 }
 
 export function FormattedOutput({ content }: { content: string }) {
@@ -26,7 +44,7 @@ export function FormattedOutput({ content }: { content: string }) {
           const text = line.replace(/^#{1,3}\s+/, "");
           return (
             <h4 key={idx} className="text-xs font-bold text-[var(--ff-text)] pt-1">
-              {renderInlineBold(text)}
+              {renderInlineMarkdown(text)}
             </h4>
           );
         }
@@ -34,11 +52,22 @@ export function FormattedOutput({ content }: { content: string }) {
           return (
             <div key={idx} className="flex items-start gap-2 pl-1">
               <span className="text-[var(--ff-accent)] mt-0.5">•</span>
-              <span>{renderInlineBold(line.slice(2))}</span>
+              <span>{renderInlineMarkdown(line.slice(2))}</span>
             </div>
           );
         }
-        return <p key={idx}>{renderInlineBold(line)}</p>;
+        const numberedMatch = line.match(/^(\d+\.)\s+(.*)$/);
+        if (numberedMatch) {
+          return (
+            <div key={idx} className="flex items-start gap-2 pl-1">
+              <span className="text-[var(--ff-accent)] font-semibold shrink-0">
+                {numberedMatch[1]}
+              </span>
+              <span>{renderInlineMarkdown(numberedMatch[2])}</span>
+            </div>
+          );
+        }
+        return <p key={idx}>{renderInlineMarkdown(line)}</p>;
       })}
     </div>
   );
