@@ -78,6 +78,8 @@ export function FirefliesHome() {
   const router = useRouter();
   const { toast } = useApp();
 
+  const [greeting, setGreeting] = useState("Welcome back");
+  const [userName, setUserName] = useState("Workspace");
   const [tab, setTab] = useState<"recent" | "upcoming" | "feed">("recent");
   const [meetings, setMeetings] = useState<MeetingListItem[]>([]);
   const [tasks, setTasks] = useState<GlobalTaskItem[]>([]);
@@ -101,11 +103,18 @@ export function FirefliesHome() {
   const [messages, setMessages] = useState<ChatMsg[]>([]);
 
   useEffect(() => {
-    Promise.all([api.listMeetings({ sort: "newest" }), api.listAllTasks(), api.listSkillOutputs()])
-      .then(([mList, tList, oList]) => {
+    setGreeting(getTimeGreeting());
+    Promise.all([
+      api.listMeetings({ sort: "newest" }),
+      api.listAllTasks(),
+      api.listSkillOutputs(),
+      api.me().catch(() => null),
+    ])
+      .then(([mList, tList, oList, me]) => {
         setMeetings(mList);
         setTasks(tList);
         setSkillOutputs(oList);
+        if (me?.name) setUserName(me.name);
       })
       .catch(() => toast("Could not load workspace", "Check backend server status.", "error"))
       .finally(() => setLoading(false));
@@ -121,7 +130,7 @@ export function FirefliesHome() {
     }
     const latest = meetings[0];
     const summaryText = latest
-      ? `Daily Brief for Alex Rivera. You have ${openTasks.length} open action items across ${meetings.length} recent calls. Latest call: ${latest.title}. ${latest.summary_preview}`
+      ? `Daily Brief for ${userName}. You have ${openTasks.length} open action items across ${meetings.length} recent calls. Latest call: ${latest.title}. ${latest.summary_preview}`
       : "Daily Brief ready. Upload or record a meeting to hear your briefing.";
 
     if (typeof window !== "undefined" && "speechSynthesis" in window) {
@@ -169,7 +178,7 @@ export function FirefliesHome() {
             <div className="flex items-center justify-between gap-4">
               <div>
                 <h2 className="text-xl font-bold text-[var(--ff-text)] tracking-tight">
-                  {getTimeGreeting()}, Alex Rivera
+                  {greeting}, {userName}
                 </h2>
                 <div className="flex items-center gap-2 mt-1 text-xs text-[var(--ff-text-secondary)]">
                   <span className="font-semibold flex items-center gap-1">

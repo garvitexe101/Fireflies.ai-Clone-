@@ -6,6 +6,7 @@ import { Sparkles, Send, Clock, Loader2, Hash, Plug, Plus, X, Cpu } from "lucide
 import { api } from "@/lib/api";
 import { formatTimestamp } from "@/lib/format";
 import { AppShell } from "@/components/layout/AppShell";
+import { FormattedOutput } from "@/components/ui/FormattedOutput";
 import type { AskFredCitation, MeetingListItem } from "@/types/meeting";
 
 interface ChatTurn {
@@ -235,7 +236,11 @@ export default function AskFredPage() {
                     : "bg-[var(--ff-bg)] border border-[var(--ff-border)] text-[var(--ff-text)] mr-8"
                 }`}
               >
-                <p className="whitespace-pre-line">{msg.content}</p>
+                {msg.role === "assistant" ? (
+                  <FormattedOutput content={msg.content} />
+                ) : (
+                  <p className="whitespace-pre-line">{msg.content}</p>
+                )}
                 {msg.provider ? (
                   <p className="mt-2 text-[10px] font-mono text-[var(--ff-text-muted)]">
                     Model: {msg.provider}

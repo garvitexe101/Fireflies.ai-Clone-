@@ -22,14 +22,15 @@ export function FormattedOutput({ content }: { content: string }) {
       {lines.map((raw, idx) => {
         const line = raw.trim();
         if (!line) return <div key={idx} className="h-1" />;
-        if (line.startsWith("### ")) {
+        if (line.startsWith("### ") || line.startsWith("## ") || line.startsWith("# ")) {
+          const text = line.replace(/^#{1,3}\s+/, "");
           return (
             <h4 key={idx} className="text-xs font-bold text-[var(--ff-text)] pt-1">
-              {renderInlineBold(line.slice(4))}
+              {renderInlineBold(text)}
             </h4>
           );
         }
-        if (line.startsWith("- ") || line.startsWith("• ")) {
+        if (line.startsWith("- ") || line.startsWith("* ") || line.startsWith("• ")) {
           return (
             <div key={idx} className="flex items-start gap-2 pl-1">
               <span className="text-[var(--ff-accent)] mt-0.5">•</span>
